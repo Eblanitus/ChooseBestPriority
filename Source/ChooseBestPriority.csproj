@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ChooseBestPriority</AssemblyName>
+    <RootNamespace>ChooseBestPriority</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);CA1416;MSB3246</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RimWorldDir Condition="'$(RimWorldDir)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <HarmonyDll Condition="'$(HarmonyDll)'=='' And Exists('$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll')">$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)'=='' And Exists('$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll')">$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)'=='' And Exists('C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll')">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)'==''">$(RimWorldDir)\Mods\HarmonyMod\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(RimWorldDir)\System.*.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\mscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\netstandard.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(RimWorldDir)\Microsoft.CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith.UnityCompat">
+      <HintPath>$(RimWorldDir)\Waylith.UnityCompat.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModAboutFiles Include="..\About\**\*" />
+  </ItemGroup>
+
+  <Target Name="DeployToRimWorldMods" AfterTargets="Build" Condition="'$(DeployToRimWorld)'!='false' And Exists('$(RimWorldDir)\Mods')">
+    <MakeDir Directories="$(RimWorldDir)\Mods\ChooseBestPriority\About;$(RimWorldDir)\Mods\ChooseBestPriority\Assemblies" />
+    <Copy SourceFiles="@(ModAboutFiles)" DestinationFiles="@(ModAboutFiles->'$(RimWorldDir)\Mods\ChooseBestPriority\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Retries="0" Condition="'@(ModAboutFiles)'!=''" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(RimWorldDir)\Mods\ChooseBestPriority\Assemblies\" Retries="0" />
+    <Message Importance="High" Text="[ChooseBestPriority] Deployed DLL and About to $(RimWorldDir)\Mods\ChooseBestPriority\" />
+  </Target>
+</Project>

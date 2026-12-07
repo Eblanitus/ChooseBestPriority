@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Choose Best Priority</name>
+  <author>Krote</author>
+  <packageId>krote.choosebestpriority</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Продвинутая система приоритетов работ для RimWorld 1.7: шкала 1–9, 13 объединённых групп задач, индивидуальный порядок групп и подзадач перетаскиванием, привязка областей к отдельным задачам, пресеты ролей, профили колонии, индикатор слепых зон и живые мини-анимации подсказок. Переключатель «Ванила | CBP» позволяет в любой момент вернуться к стандартной таблице.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>zzyxzz.worktab</li>
+    <li>fluffy.worktab</li>
+    <li>mbesh.worktab</li>
+  </loadAfter>
+</ModMetaData>
