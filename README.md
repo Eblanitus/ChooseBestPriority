@@ -1,5 +1,7 @@
 # Choose Best Priority
 
+![Choose Best Priority](About/Preview.png)
+
 Продвинутая система приоритетов работ для **RimWorld 1.7**.
 
 ## Возможности
