@@ -36,3 +36,6 @@ dotnet build Source/ChooseBestPriority.csproj -c Release
 ```powershell
 dotnet build Source/ChooseBestPriority.csproj -c Release -p:RimWorldDir="C:\Path\To\RimWorld"
 ```
+
+## Лицензия
+Распространяется под лицензией [MIT](LICENSE).
