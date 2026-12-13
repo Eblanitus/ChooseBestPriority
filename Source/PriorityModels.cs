@@ -162,8 +162,15 @@ public sealed class ColonyPriorityProfile : IExposable
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             Pawns ??= new List<PawnPriorityConfig>();
+            Pawns.RemoveAll(p => p == null);
             _byPawnId = null;
         }
+    }
+
+    public void ClearPawns()
+    {
+        Pawns.Clear();
+        _byPawnId?.Clear();
     }
 
     public PawnPriorityConfig? FindPawnConfig(string pawnId)

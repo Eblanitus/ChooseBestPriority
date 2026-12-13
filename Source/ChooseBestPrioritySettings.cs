@@ -21,14 +21,18 @@ public sealed class ChooseBestPrioritySettings : ModSettings
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             RolePresets ??= new List<PawnRolePreset>();
-            EnsureDefaultRolePresets();
+            RolePresets.RemoveAll(p => p == null);
+            if (LanguageDatabase.activeLanguage != null)
+            {
+                EnsureDefaultRolePresets();
+            }
         }
     }
 
     public void EnsureDefaultRolePresets()
     {
         RolePresets ??= new List<PawnRolePreset>();
-        if (_defaultPresetsSeeded) return;
+        if (_defaultPresetsSeeded || LanguageDatabase.activeLanguage == null) return;
         _defaultPresetsSeeded = true;
         RestoreBuiltInRolePresets();
     }
@@ -47,10 +51,15 @@ public sealed class ChooseBestPrioritySettings : ModSettings
         }
     }
 
+    private static string SafeTranslate(string key, string fallback) =>
+        LanguageDatabase.activeLanguage != null && key.CanTranslate()
+            ? key.Translate().Resolve()
+            : fallback;
+
     private static PawnRolePreset CreateDefaultMedicPreset() => new()
     {
         Id = "medic",
-        Name = "Медик",
+        Name = SafeTranslate("CBP_Preset_Medic", "Medic"),
         IsBuiltIn = false,
         GroupPriorities = new(StringComparer.Ordinal)
         {
@@ -68,7 +77,7 @@ public sealed class ChooseBestPrioritySettings : ModSettings
     private static PawnRolePreset CreateDefaultCookPreset() => new()
     {
         Id = "cook",
-        Name = "Повар",
+        Name = SafeTranslate("CBP_Preset_Cook", "Cook"),
         IsBuiltIn = false,
         GroupPriorities = new(StringComparer.Ordinal)
         {

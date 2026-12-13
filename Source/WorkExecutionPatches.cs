@@ -318,6 +318,19 @@ internal static class Patch_JobGiver_Work_TryIssueJobPackage
                     RegionType.Set_Passable,
                     ignoreEntirelyForbiddenRegions: false);
             }
+            else
+            {
+                var candidates = map.listerThings.ThingsMatching(scanner.PotentialWorkThingRequest);
+                if (candidates != null && candidates.Count > 0)
+                {
+                    targetThing = GenClosest.ClosestThing_Global(
+                        pawn.Position,
+                        candidates,
+                        9999f,
+                        validator,
+                        priorityGetter);
+                }
+            }
 
             if (targetThing != null)
             {

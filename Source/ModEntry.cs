@@ -15,7 +15,6 @@ public sealed class ChooseBestPriorityMod : Mod
         : base(content)
     {
         Settings = GetSettings<ChooseBestPrioritySettings>();
-        Settings.EnsureDefaultRolePresets();
 
         var harmony = new Harmony(HarmonyId);
         var ok = 0;
@@ -47,18 +46,18 @@ public sealed class ChooseBestPriorityMod : Mod
         listing.Begin(inRect);
 
         listing.CheckboxLabeled(
-            "Включать продвинутый режим по умолчанию для новых колоний",
+            "CBP_Settings_DefaultAdvancedMode".Translate(),
             ref Settings.DefaultAdvancedMode,
-            "Если включено, в новых играх сразу активен режим CBP вместо ванильной таблицы 1–4.");
+            "CBP_Settings_DefaultAdvancedModeTip".Translate());
 
         listing.GapLine(12f);
 
-        listing.Label($"Сохранённые пресеты ролей ({Settings.RolePresets.Count}):");
+        listing.Label("CBP_Settings_SavedRolePresets".Translate(Settings.RolePresets.Count));
         listing.Gap(4f);
 
         if (Settings.RolePresets.Count == 0)
         {
-            listing.Label("  Нет сохранённых пресетов.");
+            listing.Label("CBP_Settings_NoSavedPresets".Translate());
         }
         else
         {
@@ -69,12 +68,12 @@ public sealed class ChooseBestPriorityMod : Mod
             }
             if (Settings.RolePresets.Count > shown)
             {
-                listing.Label($"  … и ещё {Settings.RolePresets.Count - shown}");
+                listing.Label("CBP_Settings_AndMore".Translate(Settings.RolePresets.Count - shown));
             }
         }
 
         listing.Gap(10f);
-        if (listing.ButtonText("Восстановить стандартные пресеты (Медик, Повар)"))
+        if (listing.ButtonText("CBP_Settings_RestoreDefaultPresets".Translate()))
         {
             Settings.RestoreBuiltInRolePresets();
             Settings.Write();

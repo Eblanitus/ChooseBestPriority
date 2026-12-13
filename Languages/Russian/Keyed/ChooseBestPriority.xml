@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod Settings -->
+  <CBP_Settings_DefaultAdvancedMode>Включать продвинутый режим по умолчанию для новых колоний</CBP_Settings_DefaultAdvancedMode>
+  <CBP_Settings_DefaultAdvancedModeTip>Если включено, в новых играх сразу активен режим CBP вместо ванильной таблицы 1–4.</CBP_Settings_DefaultAdvancedModeTip>
+  <CBP_Settings_SavedRolePresets>Сохранённые пресеты ролей ({0}):</CBP_Settings_SavedRolePresets>
+  <CBP_Settings_NoSavedPresets>  Нет сохранённых пресетов.</CBP_Settings_NoSavedPresets>
+  <CBP_Settings_AndMore>  … и ещё {0}</CBP_Settings_AndMore>
+  <CBP_Settings_RestoreDefaultPresets>Восстановить стандартные пресеты (Медик, Повар)</CBP_Settings_RestoreDefaultPresets>
+
+  <!-- Built-in Presets & Profiles -->
+  <CBP_Preset_Medic>Медик</CBP_Preset_Medic>
+  <CBP_Preset_Cook>Повар</CBP_Preset_Cook>
+  <CBP_Preset_DefaultName>Пресет ({0})</CBP_Preset_DefaultName>
+  <CBP_Profile_Normal>Обычный</CBP_Profile_Normal>
+  <CBP_Profile_Emergency>После рейда / ЧП</CBP_Profile_Emergency>
+  <CBP_Profile_Custom>Свой профиль</CBP_Profile_Custom>
+  <CBP_Profile_NewDefault>Новый профиль</CBP_Profile_NewDefault>
+
+  <!-- 13 Unified Work Groups -->
+  <CBP_Group_Firefighter>Пожарный</CBP_Group_Firefighter>
+  <CBP_Group_Rest>Отдых</CBP_Group_Rest>
+  <CBP_Group_Doctor>Врач</CBP_Group_Doctor>
+  <CBP_Group_Warden>Староста</CBP_Group_Warden>
+  <CBP_Group_Animals>Животновод</CBP_Group_Animals>
+  <CBP_Group_Cooking>Повар</CBP_Group_Cooking>
+  <CBP_Group_Construction>Строитель</CBP_Group_Construction>
+  <CBP_Group_Farming>Фермер</CBP_Group_Farming>
+  <CBP_Group_Mining>Шахтёр</CBP_Group_Mining>
+  <CBP_Group_Crafting>Ремесло</CBP_Group_Crafting>
+  <CBP_Group_Hauling>Носильщик</CBP_Group_Hauling>
+  <CBP_Group_Cleaning>Уборщик</CBP_Group_Cleaning>
+  <CBP_Group_Research>Учёный</CBP_Group_Research>
+
+  <!-- Blind Spots -->
+  <CBP_BlindSpot_Fire_Label>Пожар</CBP_BlindSpot_Fire_Label>
+  <CBP_BlindSpot_Fire_Reason>Никто не назначен на тушение пожаров</CBP_BlindSpot_Fire_Reason>
+  <CBP_BlindSpot_Doctor_Label>Врач</CBP_BlindSpot_Doctor_Label>
+  <CBP_BlindSpot_Doctor_Reason>Никто не назначен на лечение раненых</CBP_BlindSpot_Doctor_Reason>
+  <CBP_BlindSpot_Cook_Label>Повар</CBP_BlindSpot_Cook_Label>
+  <CBP_BlindSpot_Cook_Reason>Никто не назначен на приготовление еды</CBP_BlindSpot_Cook_Reason>
+
+  <!-- Vanilla Work Tab Overlay & Mode Switcher -->
+  <CBP_Overlay_Title>Приоритеты настраиваются в продвинутом режиме</CBP_Overlay_Title>
+  <CBP_Overlay_Subtitle>Для возврата к стандартной таблице переключите «Ванила» сверху</CBP_Overlay_Subtitle>
+  <CBP_Overlay_OpenButton>Открыть продвинутый режим</CBP_Overlay_OpenButton>
+  <CBP_Mode_Label>Режим:</CBP_Mode_Label>
+  <CBP_Mode_Vanilla>Ванила</CBP_Mode_Vanilla>
+  <CBP_Mode_CBP>CBP</CBP_Mode_CBP>
+  <CBP_Mode_VanillaTip>Обычные ванильные приоритеты 1–4. Настройки CBP сохраняются.</CBP_Mode_VanillaTip>
+  <CBP_Mode_CBPTip>Продвинутая система Choose Best Priority (шкала 1–9, объединённые группы и области).</CBP_Mode_CBPTip>
+
+  <!-- Main Window UI -->
+  <CBP_Window_Title>Продвинутые приоритеты</CBP_Window_Title>
+  <CBP_Window_NoColonists>Нет доступных поселенцев для настройки.</CBP_Window_NoColonists>
+  <CBP_Window_Close>Закрыть</CBP_Window_Close>
+  <CBP_Window_BlindSpotsPrefix>⚠ Слепые зоны: {0}</CBP_Window_BlindSpotsPrefix>
+  <CBP_Window_CriticalCovered>✓ Критические задачи закрыты</CBP_Window_CriticalCovered>
+  <CBP_Window_CollapseAll>Свернуть всё</CBP_Window_CollapseAll>
+  <CBP_Window_ExpandAll>Раскрыть всё</CBP_Window_ExpandAll>
+  <CBP_Window_HideDisabled>Скрыть выкл.</CBP_Window_HideDisabled>
+  <CBP_Window_HideDisabledTip>Скрыть или показать недоступные для этой пешки работы</CBP_Window_HideDisabledTip>
+  <CBP_Window_SearchPlaceholder>Поиск работы…</CBP_Window_SearchPlaceholder>
+  <CBP_Window_ClearSearch>Очистить поиск</CBP_Window_ClearSearch>
+  <CBP_Window_ColonistsCount>Поселенцы ({0})</CBP_Window_ColonistsCount>
+  <CBP_Window_RolePresets>Пресеты ролей</CBP_Window_RolePresets>
+  <CBP_Window_SavePreset>+ Сохранить</CBP_Window_SavePreset>
+  <CBP_Window_SavePresetTitle>Сохранить пресет роли</CBP_Window_SavePresetTitle>
+  <CBP_Window_NoPresets>Нет пресетов</CBP_Window_NoPresets>
+  <CBP_Window_ApplyPresetTip>Применить пресет «{0}»</CBP_Window_ApplyPresetTip>
+  <CBP_Window_DeletePresetTip>Удалить пресет «{0}»</CBP_Window_DeletePresetTip>
+  <CBP_Window_Copy>Копировать</CBP_Window_Copy>
+  <CBP_Window_Paste>Вставить</CBP_Window_Paste>
+  <CBP_Window_Reset>Сброс</CBP_Window_Reset>
+  <CBP_Window_ResetTip>Сбросить порядок групп и подзадач к стандартному порядку</CBP_Window_ResetTip>
+  <CBP_Window_ResetOrderFor>Сбросить порядок для {0}</CBP_Window_ResetOrderFor>
+  <CBP_Window_ResetAllFor>Сбросить всё для {0} (порядок и приоритеты)</CBP_Window_ResetAllFor>
+  <CBP_Window_PrioritiesFor>Приоритеты: {0}</CBP_Window_PrioritiesFor>
+  <CBP_Window_ScaleHint>(1 макс. · 9 мин. · 0 выкл.)</CBP_Window_ScaleHint>
+  <CBP_Window_ColArea>Область</CBP_Window_ColArea>
+  <CBP_Window_ColSkill>Навык</CBP_Window_ColSkill>
+  <CBP_Window_ColPrio>Приор.</CBP_Window_ColPrio>
+  <CBP_Window_Disabled>Недоступно</CBP_Window_Disabled>
+  <CBP_Window_Incapable>Неспособ.</CBP_Window_Incapable>
+  <CBP_Window_EmergencyTag>[ЧП]</CBP_Window_EmergencyTag>
+  <CBP_Window_GroupAreaTip>Применить область ко всем доступным подзадачам группы</CBP_Window_GroupAreaTip>
+  <CBP_Window_GroupPrioTip>Общий приоритет группы (задаёт всем доступным подзадачам группы)</CBP_Window_GroupPrioTip>
+  <CBP_Window_SubtaskAreaTip>Область выполнения этой подзадачи (не ограничивает передвижение пешки)</CBP_Window_SubtaskAreaTip>
+  <CBP_Window_MixedAreas>Разные зоны</CBP_Window_MixedAreas>
+  <CBP_Window_AllAreas>Все зоны</CBP_Window_AllAreas>
+  <CBP_Window_AllAreasUnrestricted>Все зоны (без ограничения)</CBP_Window_AllAreasUnrestricted>
+  <CBP_Window_LevelShort>ур. {0}</CBP_Window_LevelShort>
+  <CBP_Dialog_Cancel>Отмена</CBP_Dialog_Cancel>
+  <CBP_Dialog_OK>ОК</CBP_Dialog_OK>
+
+  <!-- Tooltip Fallbacks & Mod Source -->
+  <CBP_ModSource>Мод: {0}</CBP_ModSource>
+  <CBP_Tooltip_FallbackWork>Работа</CBP_Tooltip_FallbackWork>
+  <CBP_Tooltip_FallbackDesc>Выполнение задачи «{0}» ({1}).</CBP_Tooltip_FallbackDesc>
+
+  <!-- Subtask Clarifying Hints (1-line) -->
+  <CBP_Hint_PatientGoToBedEmergencyTreatment>лечь в кровать при угрозе жизни (кровотечение, тяжёлая болезнь)</CBP_Hint_PatientGoToBedEmergencyTreatment>
+  <CBP_Hint_PatientGoToBedTreatment>лечь в кровать для обычной перевязки</CBP_Hint_PatientGoToBedTreatment>
+  <CBP_Hint_PatientGoToBedRecuperate>отлёживаться в кровати ради ускоренного заживления</CBP_Hint_PatientGoToBedRecuperate>
+  <CBP_Hint_DoctorTendEmergency>экстренная перевязка при угрозе жизни</CBP_Hint_DoctorTendEmergency>
+  <CBP_Hint_DoctorTendToHumanlikes>обычное лечение ран и болезней у людей</CBP_Hint_DoctorTendToHumanlikes>
+  <CBP_Hint_DoctorRescue>перенести сбитого союзника с земли в кровать</CBP_Hint_DoctorRescue>
+  <CBP_Hint_FeedPrisoner>кормить лежачего пленника с рук</CBP_Hint_FeedPrisoner>
+  <CBP_Hint_DeliverFoodToPrisoner>просто принести еду в камеру ходячему пленнику</CBP_Hint_DeliverFoodToPrisoner>
+  <CBP_Hint_BottleFeedBaby>кормление из бутылочки или смесью</CBP_Hint_BottleFeedBaby>
+  <CBP_Hint_TakeRoamingAnimalsToPen>вернуть сбежавших животных обратно в загон</CBP_Hint_TakeRoamingAnimalsToPen>
+  <CBP_Hint_TakeToPen>отвести новых или непривязанных животных в загон</CBP_Hint_TakeToPen>
+  <CBP_Hint_RebalanceAnimalsInPens>перераспределить животных между загонами по фильтрам</CBP_Hint_RebalanceAnimalsInPens>
+  <CBP_Hint_FixBrokenDownBuilding>заменить сгоревший компонент в сломанном механизме</CBP_Hint_FixBrokenDownBuilding>
+  <CBP_Hint_Repair>восстановить прочность повреждённой постройки</CBP_Hint_Repair>
+  <CBP_Hint_ConstructFinishFrames>возводить уже заложенный каркас (когда ресурсы принесены)</CBP_Hint_ConstructFinishFrames>
+  <CBP_Hint_ConstructDeliverResourcesToFrames>донести недостающие ресурсы в начатый каркас</CBP_Hint_ConstructDeliverResourcesToFrames>
+  <CBP_Hint_ConstructDeliverResourcesToBlueprints>принести ресурсы на чертёж для начала стройки</CBP_Hint_ConstructDeliverResourcesToBlueprints>
+  <CBP_Hint_DeconstructForBlueprint>разобрать старое, что мешает новому чертежу</CBP_Hint_DeconstructForBlueprint>
+  <CBP_Hint_GrowerHarvest>сбор созревшего урожая только с грядок</CBP_Hint_GrowerHarvest>
+  <CBP_Hint_GrowerSow>посадка обычных культур на грядках</CBP_Hint_GrowerSow>
+  <CBP_Hint_PlantSeed>посадка особых семян (например, деревьев гауранлен/поллукс)</CBP_Hint_PlantSeed>
+  <CBP_Hint_PlantsCut>рубка деревьев и срезка диких растений по приказу</CBP_Hint_PlantsCut>
+  <CBP_Hint_HaulGeneral>обычный перенос вещей с земли на склады</CBP_Hint_HaulGeneral>
+  <CBP_Hint_HaulMerge>объединять неполные стопки на складах</CBP_Hint_HaulMerge>
+  <CBP_Hint_DeliverResourcesToFrames>помощь строителям: поднос ресурсов к стройке</CBP_Hint_DeliverResourcesToFrames>
+  <CBP_Hint_DeliverResourcesToBlueprints>помощь строителям: поднос ресурсов к стройке</CBP_Hint_DeliverResourcesToBlueprints>
+  <CBP_Hint_Refuel>заправка генераторов, печей и факелов</CBP_Hint_Refuel>
+  <CBP_Hint_UnloadCarriers>разгрузка вьючных животных и мехов</CBP_Hint_UnloadCarriers>
+
+  <!-- Subtask Descriptions -->
+  <CBP_Desc_FightFires>Тушение открытого огня на карте и на горящих поселенцах.</CBP_Desc_FightFires>
+  <CBP_Desc_PatientGoToBedEmergencyTreatment>Немедленно лечь в койку при угрозе жизни: кровотечение, тяжёлая болезнь.</CBP_Desc_PatientGoToBedEmergencyTreatment>
+  <CBP_Desc_PatientGoToBedTreatment>Лечь в койку, когда поселенцу нужна обычная перевязка.</CBP_Desc_PatientGoToBedTreatment>
+  <CBP_Desc_PatientGoToBedRecuperate>Отлёживаться в койке ради ускоренного заживления.</CBP_Desc_PatientGoToBedRecuperate>
+  <CBP_Desc_DoctorTendEmergency>Срочная перевязка пациентов, которым грозит смерть.</CBP_Desc_DoctorTendEmergency>
+  <CBP_Desc_DoctorTendToSelfEmergency>Экстренная перевязка самого себя при угрозе жизни.</CBP_Desc_DoctorTendToSelfEmergency>
+  <CBP_Desc_DoctorTendToSelf>Обычное лечение собственных ран и болезней.</CBP_Desc_DoctorTendToSelf>
+  <CBP_Desc_DoctorRescue>Перенести сбитого союзника с земли в кровать.</CBP_Desc_DoctorRescue>
+  <CBP_Desc_DoctorTendToHumanlikes>Плановое лечение ран и болезней у поселенцев и гостей.</CBP_Desc_DoctorTendToHumanlikes>
+  <CBP_Desc_DoctorFeedHumanlikes>Кормление лежачих пациентов, которые не могут есть сами.</CBP_Desc_DoctorFeedHumanlikes>
+  <CBP_Desc_FeedHemogen>Ввести пациенту пакет гемогена.</CBP_Desc_FeedHemogen>
+  <CBP_Desc_DoctorTendToAnimals>Лечение раненых и больных животных колонии.</CBP_Desc_DoctorTendToAnimals>
+  <CBP_Desc_DoctorFeedAnimals>Кормление больных и раненых животных.</CBP_Desc_DoctorFeedAnimals>
+  <CBP_Desc_DoBillsMedicalHumanOperation>Хирургические операции и имплантация на людях.</CBP_Desc_DoBillsMedicalHumanOperation>
+  <CBP_Desc_DoBillsMedicalAnimalOperation>Хирургические операции на животных.</CBP_Desc_DoBillsMedicalAnimalOperation>
+  <CBP_Desc_TakeToBedToOperate>Отнести пациента в койку, где назначена операция.</CBP_Desc_TakeToBedToOperate>
+  <CBP_Desc_VisitSickPawn>Навестить больного, чтобы поднять ему настроение.</CBP_Desc_VisitSickPawn>
+  <CBP_Desc_DoctorTendToEntities>Лечение удерживаемых аномальных сущностей.</CBP_Desc_DoctorTendToEntities>
+  <CBP_Desc_ExtractBioferrite>Извлечение биоферрита из удерживаемых сущностей.</CBP_Desc_ExtractBioferrite>
+  <CBP_Desc_BringBabyToSafety>Унести малыша в место с безопасной температурой.</CBP_Desc_BringBabyToSafety>
+  <CBP_Desc_BreastfeedBaby>Грудное кормление малыша.</CBP_Desc_BreastfeedBaby>
+  <CBP_Desc_BottleFeedBaby>Кормление малыша из бутылочки детским питанием.</CBP_Desc_BottleFeedBaby>
+  <CBP_Desc_CarryToBreastfeed>Отнести голодного малыша к матери.</CBP_Desc_CarryToBreastfeed>
+  <CBP_Desc_PlayWithBaby>Игры с малышом на радость и развитие.</CBP_Desc_PlayWithBaby>
+  <CBP_Desc_ChildcarerTeach>Обучение ребёнка за школьной партой.</CBP_Desc_ChildcarerTeach>
+  <CBP_Desc_TakePrisonerToBed>Отнести сбитого пленника в койку.</CBP_Desc_TakePrisonerToBed>
+  <CBP_Desc_FeedPrisoner>Покормить лежачего пленника с рук.</CBP_Desc_FeedPrisoner>
+  <CBP_Desc_DeliverFoodToPrisoner>Принести еду в камеру ходячему пленнику.</CBP_Desc_DeliverFoodToPrisoner>
+  <CBP_Desc_DeliverHemogenToPrisoner>Принести гемоген пленнику, которому он нужен.</CBP_Desc_DeliverHemogenToPrisoner>
+  <CBP_Desc_ChatWithPrisoner>Беседа с пленником: вербовка или смягчение сопротивления.</CBP_Desc_ChatWithPrisoner>
+  <CBP_Desc_ConvertPrisoner>Обращение пленника в идеологию колонии.</CBP_Desc_ConvertPrisoner>
+  <CBP_Desc_InterrogatePrisoner>Допрос пленника для выяснения его личности.</CBP_Desc_InterrogatePrisoner>
+  <CBP_Desc_SuppressSlave>Подавление воли раба, чтобы предотвратить бунт.</CBP_Desc_SuppressSlave>
+  <CBP_Desc_EnslavePrisoner>Превращение пленника в раба.</CBP_Desc_EnslavePrisoner>
+  <CBP_Desc_ReleasePrisoner>Выпустить пленника на свободу.</CBP_Desc_ReleasePrisoner>
+  <CBP_Desc_BasicReleasePrisoner>Выпустить пленника на свободу.</CBP_Desc_BasicReleasePrisoner>
+  <CBP_Desc_EmancipateSlave>Освободить раба.</CBP_Desc_EmancipateSlave>
+  <CBP_Desc_ImprisonSlave>Отнести раба в камеру и сделать его пленником.</CBP_Desc_ImprisonSlave>
+  <CBP_Desc_DoExecution>Казнь пленника.</CBP_Desc_DoExecution>
+  <CBP_Desc_ExecuteGuiltyColonist>Казнь провинившегося поселенца.</CBP_Desc_ExecuteGuiltyColonist>
+  <CBP_Desc_ExecuteSlave>Казнь раба.</CBP_Desc_ExecuteSlave>
+  <CBP_Desc_ActivitySuppression>Подавление активности удерживаемой сущности.</CBP_Desc_ActivitySuppression>
+  <CBP_Desc_ExecuteEntity>Уничтожение удерживаемой сущности.</CBP_Desc_ExecuteEntity>
+  <CBP_Desc_ReleaseEntity>Выпустить удерживаемую сущность с платформы.</CBP_Desc_ReleaseEntity>
+  <CBP_Desc_TakeRoamingAnimalsToPen>Поймать убежавших животных и вернуть в загон.</CBP_Desc_TakeRoamingAnimalsToPen>
+  <CBP_Desc_TakeToPen>Отвести животных в назначенный загон.</CBP_Desc_TakeToPen>
+  <CBP_Desc_RebalanceAnimalsInPens>Перевести животных из загона в загон по настройкам.</CBP_Desc_RebalanceAnimalsInPens>
+  <CBP_Desc_HandlingFeedPatientAnimals>Накормить лежащих больных животных.</CBP_Desc_HandlingFeedPatientAnimals>
+  <CBP_Desc_Milk>Дойка молочных животных.</CBP_Desc_Milk>
+  <CBP_Desc_Shear>Стрижка шерстяных животных.</CBP_Desc_Shear>
+  <CBP_Desc_Slaughter>Забой животных, отмеченных на убой.</CBP_Desc_Slaughter>
+  <CBP_Desc_Tame>Приручение диких животных.</CBP_Desc_Tame>
+  <CBP_Desc_Train>Дрессировка прирученных животных.</CBP_Desc_Train>
+  <CBP_Desc_ReleaseToWild>Выпустить животное на волю.</CBP_Desc_ReleaseToWild>
+  <CBP_Desc_HunterHunt>Охота на диких животных.</CBP_Desc_HunterHunt>
+  <CBP_Desc_Fish>Рыбалка на водоёмах.</CBP_Desc_Fish>
+  <CBP_Desc_DoBillsCook>Приготовление блюд на плите по заказам.</CBP_Desc_DoBillsCook>
+  <CBP_Desc_DoBillsCookCampfire>Приготовление блюд на костре по заказам.</CBP_Desc_DoBillsCookCampfire>
+  <CBP_Desc_DoBillsButcherFlesh>Разделка туш на мясо и кожу.</CBP_Desc_DoBillsButcherFlesh>
+  <CBP_Desc_DoBillsBrew>Варка сусла и напитков.</CBP_Desc_DoBillsBrew>
+  <CBP_Desc_FixBrokenDownBuilding>Заменить сгоревший компонент в сломанном механизме.</CBP_Desc_FixBrokenDownBuilding>
+  <CBP_Desc_Repair>Восстановить прочность повреждённой постройки.</CBP_Desc_Repair>
+  <CBP_Desc_ConstructFinishFrames>Достроить уже заложенный каркас, когда ресурсы принесены.</CBP_Desc_ConstructFinishFrames>
+  <CBP_Desc_ConstructDeliverResourcesToFrames>Донести недостающие ресурсы в начатый каркас.</CBP_Desc_ConstructDeliverResourcesToFrames>
+  <CBP_Desc_DeliverResourcesToFrames>Помощь строителям: донести ресурсы до каркаса.</CBP_Desc_DeliverResourcesToFrames>
+  <CBP_Desc_ConstructDeliverResourcesToBlueprints>Принести ресурсы на чертёж для начала стройки.</CBP_Desc_ConstructDeliverResourcesToBlueprints>
+  <CBP_Desc_DeliverResourcesToBlueprints>Помощь строителям: принести ресурсы на чертёж.</CBP_Desc_DeliverResourcesToBlueprints>
+  <CBP_Desc_BuildRoofs>Строительство крыши над отмеченной областью.</CBP_Desc_BuildRoofs>
+  <CBP_Desc_RemoveRoofs>Снос крыши над отмеченной областью.</CBP_Desc_RemoveRoofs>
+  <CBP_Desc_Deconstruct>Разборка построек с возвратом части ресурсов.</CBP_Desc_Deconstruct>
+  <CBP_Desc_DeconstructForBlueprint>Разобрать старое, что мешает новому чертежу.</CBP_Desc_DeconstructForBlueprint>
+  <CBP_Desc_Uninstall>Демонтаж постройки для переноса на другое место.</CBP_Desc_Uninstall>
+  <CBP_Desc_ConstructRemoveFloors>Снятие напольного покрытия.</CBP_Desc_ConstructRemoveFloors>
+  <CBP_Desc_ConstructRemoveFoundations>Снятие мостов и фундаментов.</CBP_Desc_ConstructRemoveFoundations>
+  <CBP_Desc_ConstructSmoothFloors>Сглаживание каменного пола.</CBP_Desc_ConstructSmoothFloors>
+  <CBP_Desc_ConstructSmoothWalls>Сглаживание необработанных каменных стен.</CBP_Desc_ConstructSmoothWalls>
+  <CBP_Desc_FillIn>Засыпка ям и воронок землёй.</CBP_Desc_FillIn>
+  <CBP_Desc_GrowerHarvest>Сбор созревшего урожая с грядок.</CBP_Desc_GrowerHarvest>
+  <CBP_Desc_GrowerSow>Посев культур на грядках.</CBP_Desc_GrowerSow>
+  <CBP_Desc_PlantSeed>Посадка особых семян, например деревьев гауранлена.</CBP_Desc_PlantSeed>
+  <CBP_Desc_Replant>Пересадка срубленного дерева.</CBP_Desc_Replant>
+  <CBP_Desc_ExtractTree>Выкапывание деревьев с корнем для пересадки.</CBP_Desc_ExtractTree>
+  <CBP_Desc_PlantsCut>Вырубка деревьев и срезка диких растений.</CBP_Desc_PlantsCut>
+  <CBP_Desc_PruneGauranlenTree>Уход за деревом гауранлена, чтобы укрепить связь с дриадами.</CBP_Desc_PruneGauranlenTree>
+  <CBP_Desc_Mine>Добыча руды и прокладка туннелей в породе.</CBP_Desc_Mine>
+  <CBP_Desc_Drill>Работа на глубинном буре.</CBP_Desc_Drill>
+  <CBP_Desc_RepairMech>Ремонт повреждённых механоидов.</CBP_Desc_RepairMech>
+  <CBP_Desc_DoBillsFabricationBench>Сборка сложных изделий на фабрикаторе.</CBP_Desc_DoBillsFabricationBench>
+  <CBP_Desc_DoBillsMachiningTable>Изготовление оружия и деталей на станке.</CBP_Desc_DoBillsMachiningTable>
+  <CBP_Desc_DoBillsMakeWeapons>Ковка оружия на кузнице.</CBP_Desc_DoBillsMakeWeapons>
+  <CBP_Desc_DoBillsMakeApparel>Пошив одежды на швейном столе.</CBP_Desc_DoBillsMakeApparel>
+  <CBP_Desc_DoBillsProduceDrugs>Синтез препаратов в лаборатории.</CBP_Desc_DoBillsProduceDrugs>
+  <CBP_Desc_DoBillsRefinery>Переработка биотоплива на заводе.</CBP_Desc_DoBillsRefinery>
+  <CBP_Desc_DoBillsMechGestator>Выращивание механоидов в гестаторе.</CBP_Desc_DoBillsMechGestator>
+  <CBP_Desc_DoBillsSubcoreEncoder>Кодирование ядер механоидов.</CBP_Desc_DoBillsSubcoreEncoder>
+  <CBP_Desc_DoBillsBioferriteShaper>Изготовление предметов из биоферрита.</CBP_Desc_DoBillsBioferriteShaper>
+  <CBP_Desc_DoBillsSerumCentrifuge>Приготовление сывороток в лаборатории.</CBP_Desc_DoBillsSerumCentrifuge>
+  <CBP_Desc_DoBillsSmelter>Переплавка предметов в печи.</CBP_Desc_DoBillsSmelter>
+  <CBP_Desc_DoBillsStonecut>Обработка камня в блоки.</CBP_Desc_DoBillsStonecut>
+  <CBP_Desc_DoBillsUseCraftingSpot>Простое ремесло на месте для крафта.</CBP_Desc_DoBillsUseCraftingSpot>
+  <CBP_Desc_DoBillsSculpt>Создание скульптур на столе скульптора.</CBP_Desc_DoBillsSculpt>
+  <CBP_Desc_PaintBuilding>Покраска построек и стен.</CBP_Desc_PaintBuilding>
+  <CBP_Desc_PaintFloor>Покраска пола.</CBP_Desc_PaintFloor>
+  <CBP_Desc_RemovePaintBuilding>Смыть краску с построек.</CBP_Desc_RemovePaintBuilding>
+  <CBP_Desc_RemovePaintFloor>Смыть краску с пола.</CBP_Desc_RemovePaintFloor>
+  <CBP_Desc_Flick>Переключение рубильников и выключателей.</CBP_Desc_Flick>
+  <CBP_Desc_ChangeTreeMode>Смена режима дриад у дерева гауранлена.</CBP_Desc_ChangeTreeMode>
+  <CBP_Desc_RearmTurrets>Перезарядка турелей боеприпасами.</CBP_Desc_RearmTurrets>
+  <CBP_Desc_Refuel>Заправка генераторов, печей и факелов топливом.</CBP_Desc_Refuel>
+  <CBP_Desc_TakeEntityToHoldingPlatform>Отнести пойманную сущность на платформу удержания.</CBP_Desc_TakeEntityToHoldingPlatform>
+  <CBP_Desc_TransferEntity>Перенести удерживаемую сущность на другую платформу.</CBP_Desc_TransferEntity>
+  <CBP_Desc_UnloadCarriers>Разгрузка вьючных животных и механоидов.</CBP_Desc_UnloadCarriers>
+  <CBP_Desc_HelpGatheringItemsForCaravan>Погрузка вещей на вьючных животных каравана.</CBP_Desc_HelpGatheringItemsForCaravan>
+  <CBP_Desc_LoadTransporters>Погрузка грузов в транспортные капсулы.</CBP_Desc_LoadTransporters>
+  <CBP_Desc_HaulToPortal>Перенос предметов через портал.</CBP_Desc_HaulToPortal>
+  <CBP_Desc_CookFillHopper>Заполнение дозаторов питательной пасты сырой едой.</CBP_Desc_CookFillHopper>
+  <CBP_Desc_HaulGeneral>Обычный перенос вещей с земли на склады.</CBP_Desc_HaulGeneral>
+  <CBP_Desc_HaulMerge>Объединение неполных стопок на складах.</CBP_Desc_HaulMerge>
+  <CBP_Desc_Open>Открыть контейнеры и забрать их содержимое.</CBP_Desc_Open>
+  <CBP_Desc_EjectFuel>Слив топлива из построек.</CBP_Desc_EjectFuel>
+  <CBP_Desc_HaulToBiosculpterPod>Доставка материалов в биоскульптор.</CBP_Desc_HaulToBiosculpterPod>
+  <CBP_Desc_HaulToGeneBank>Отнести генный пакет в банк генов.</CBP_Desc_HaulToGeneBank>
+  <CBP_Desc_HaulToGrowthVat>Доставка питания в чан роста.</CBP_Desc_HaulToGrowthVat>
+  <CBP_Desc_CarryToGeneExtractor>Отнести человека в экстрактор генов.</CBP_Desc_CarryToGeneExtractor>
+  <CBP_Desc_CarryToGrowthVat>Отнести ребёнка в чан роста.</CBP_Desc_CarryToGrowthVat>
+  <CBP_Desc_CarryToSubcoreScanner>Отнести человека в сканер ядер.</CBP_Desc_CarryToSubcoreScanner>
+  <CBP_Desc_HaulMechsToCharger>Отвести разряженных механоидов на зарядку.</CBP_Desc_HaulMechsToCharger>
+  <CBP_Desc_EmptyWasteContainer>Вынос отходов из контейнеров.</CBP_Desc_EmptyWasteContainer>
+  <CBP_Desc_HaulToWastepackAtomizer>Доставка отходов в атомайзер.</CBP_Desc_HaulToWastepackAtomizer>
+  <CBP_Desc_HaulToCarrier>Погрузка ресурсов на механоида-носильщика.</CBP_Desc_HaulToCarrier>
+  <CBP_Desc_HaulToSubcoreScanner>Доставка ресурсов в сканер ядер.</CBP_Desc_HaulToSubcoreScanner>
+  <CBP_Desc_TakeBioferriteOutOfHarvester>Забрать биоферрит из сборщика.</CBP_Desc_TakeBioferriteOutOfHarvester>
+  <CBP_Desc_EmptyEggBox>Собрать яйца из ящика, когда он полон.</CBP_Desc_EmptyEggBox>
+  <CBP_Desc_TakeBeerOutOfFermentingBarrel>Забрать готовое пиво из бочки.</CBP_Desc_TakeBeerOutOfFermentingBarrel>
+  <CBP_Desc_FillFermentingBarrel>Залить сусло в бродильную бочку.</CBP_Desc_FillFermentingBarrel>
+  <CBP_Desc_Strip>Снять одежду и снаряжение с пленных, раненых и трупов.</CBP_Desc_Strip>
+  <CBP_Desc_HaulCorpses>Перенос трупов в могилы, крематорий или на склад.</CBP_Desc_HaulCorpses>
+  <CBP_Desc_DoBillsCremate>Кремация трупов в крематории.</CBP_Desc_DoBillsCremate>
+  <CBP_Desc_DoBillsHaulCampfire>Сжигание вещей по заказу на костре.</CBP_Desc_DoBillsHaulCampfire>
+  <CBP_Desc_ExtractSkull>Извлечь череп из трупа.</CBP_Desc_ExtractSkull>
+  <CBP_Desc_EnterGeneExtractor>Войти в экстрактор генов.</CBP_Desc_EnterGeneExtractor>
+  <CBP_Desc_EnterGrowthVat>Войти в чан роста.</CBP_Desc_EnterGrowthVat>
+  <CBP_Desc_EnterSubcoreScanner>Войти в сканер ядер.</CBP_Desc_EnterSubcoreScanner>
+  <CBP_Desc_CleanFilth>Уборка грязи, крови и мусора в домашней области.</CBP_Desc_CleanFilth>
+  <CBP_Desc_CleanClearSnow>Расчистка снега в зонах уборки.</CBP_Desc_CleanClearSnow>
+  <CBP_Desc_CleanClearPollution>Очистка земли от загрязнения и токсичных отходов.</CBP_Desc_CleanClearPollution>
+  <CBP_Desc_Research>Научные исследования за столом исследователя.</CBP_Desc_Research>
+  <CBP_Desc_GroundPenetratingScan>Работа на георадаре для поиска залежей.</CBP_Desc_GroundPenetratingScan>
+  <CBP_Desc_LongRangeScan>Работа на дальнем сканере минералов.</CBP_Desc_LongRangeScan>
+  <CBP_Desc_Hack>Взлом древних систем и построек.</CBP_Desc_Hack>
+  <CBP_Desc_StudyInteract>Изучение аномальных сущностей и построек.</CBP_Desc_StudyInteract>
+  <CBP_Desc_StudyArchotechStructures>Изучение архотех-структур.</CBP_Desc_StudyArchotechStructures>
+  <CBP_Desc_CreateXenogerm>Создание ксеногерма из генных пакетов.</CBP_Desc_CreateXenogerm>
+
+  <!-- Animation Badges (Fallback & Explicit) -->
+  <CBP_Badge_FightFires>Тушение</CBP_Badge_FightFires>
+  <CBP_Badge_PatientGoToBedEmergencyTreatment>Срочно в койку</CBP_Badge_PatientGoToBedEmergencyTreatment>
+  <CBP_Badge_PatientGoToBedTreatment>На перевязку</CBP_Badge_PatientGoToBedTreatment>
+  <CBP_Badge_PatientGoToBedRecuperate>Восстановление</CBP_Badge_PatientGoToBedRecuperate>
+  <CBP_Badge_DoctorTendEmergency>Срочная помощь</CBP_Badge_DoctorTendEmergency>
+  <CBP_Badge_DoctorTendToSelfEmergency>Самопомощь!</CBP_Badge_DoctorTendToSelfEmergency>
+  <CBP_Badge_DoctorTendToSelf>Самолечение</CBP_Badge_DoctorTendToSelf>
+  <CBP_Badge_DoctorRescue>Спасение</CBP_Badge_DoctorRescue>
+  <CBP_Badge_DoctorTendToHumanlikes>Лечение</CBP_Badge_DoctorTendToHumanlikes>
+  <CBP_Badge_DoctorFeedHumanlikes>Кормление</CBP_Badge_DoctorFeedHumanlikes>
+  <CBP_Badge_FeedHemogen>Гемоген</CBP_Badge_FeedHemogen>
+  <CBP_Badge_DoctorTendToAnimals>Леч. животных</CBP_Badge_DoctorTendToAnimals>
+  <CBP_Badge_DoctorFeedAnimals>Корм. животных</CBP_Badge_DoctorFeedAnimals>
+  <CBP_Badge_DoBillsMedicalHumanOperation>Операция</CBP_Badge_DoBillsMedicalHumanOperation>
+  <CBP_Badge_DoBillsMedicalAnimalOperation>Опер. животным</CBP_Badge_DoBillsMedicalAnimalOperation>
+  <CBP_Badge_TakeToBedToOperate>На операцию</CBP_Badge_TakeToBedToOperate>
+  <CBP_Badge_VisitSickPawn>Навестить</CBP_Badge_VisitSickPawn>
+  <CBP_Badge_DoctorTendToEntities>Леч. аномалий</CBP_Badge_DoctorTendToEntities>
+  <CBP_Badge_ExtractBioferrite>Биоферрит</CBP_Badge_ExtractBioferrite>
+  <CBP_Badge_BringBabyToSafety>В безопасность</CBP_Badge_BringBabyToSafety>
+  <CBP_Badge_BreastfeedBaby>Кормление</CBP_Badge_BreastfeedBaby>
+  <CBP_Badge_BottleFeedBaby>Из бутылочки</CBP_Badge_BottleFeedBaby>
+  <CBP_Badge_CarryToBreastfeed>К матери</CBP_Badge_CarryToBreastfeed>
+  <CBP_Badge_PlayWithBaby>Игра с малышом</CBP_Badge_PlayWithBaby>
+  <CBP_Badge_ChildcarerTeach>Обучение</CBP_Badge_ChildcarerTeach>
+  <CBP_Badge_TakePrisonerToBed>В камеру</CBP_Badge_TakePrisonerToBed>
+  <CBP_Badge_FeedPrisoner>Корм. с рук</CBP_Badge_FeedPrisoner>
+  <CBP_Badge_DeliverFoodToPrisoner>Еда в камеру</CBP_Badge_DeliverFoodToPrisoner>
+  <CBP_Badge_DeliverHemogenToPrisoner>Гемоген плен.</CBP_Badge_DeliverHemogenToPrisoner>
+  <CBP_Badge_ChatWithPrisoner>Вербовка</CBP_Badge_ChatWithPrisoner>
+  <CBP_Badge_ConvertPrisoner>Обращение</CBP_Badge_ConvertPrisoner>
+  <CBP_Badge_InterrogatePrisoner>Допрос</CBP_Badge_InterrogatePrisoner>
+  <CBP_Badge_SuppressSlave>Подавление</CBP_Badge_SuppressSlave>
+  <CBP_Badge_EnslavePrisoner>Порабощение</CBP_Badge_EnslavePrisoner>
+  <CBP_Badge_ReleasePrisoner>Освободить</CBP_Badge_ReleasePrisoner>
+  <CBP_Badge_BasicReleasePrisoner>Освободить</CBP_Badge_BasicReleasePrisoner>
+  <CBP_Badge_EmancipateSlave>Освободить</CBP_Badge_EmancipateSlave>
+  <CBP_Badge_ImprisonSlave>В заключение</CBP_Badge_ImprisonSlave>
+  <CBP_Badge_DoExecution>Казнь</CBP_Badge_DoExecution>
+  <CBP_Badge_ExecuteGuiltyColonist>Казнь</CBP_Badge_ExecuteGuiltyColonist>
+  <CBP_Badge_ExecuteSlave>Казнь</CBP_Badge_ExecuteSlave>
+  <CBP_Badge_ActivitySuppression>Подавление</CBP_Badge_ActivitySuppression>
+  <CBP_Badge_ExecuteEntity>Казнь сущн.</CBP_Badge_ExecuteEntity>
+  <CBP_Badge_ReleaseEntity>Выпустить</CBP_Badge_ReleaseEntity>
+  <CBP_Badge_TakeRoamingAnimalsToPen>Вернуть в загон</CBP_Badge_TakeRoamingAnimalsToPen>
+  <CBP_Badge_TakeToPen>Отвести в загон</CBP_Badge_TakeToPen>
+  <CBP_Badge_RebalanceAnimalsInPens>Перевод загонов</CBP_Badge_RebalanceAnimalsInPens>
+  <CBP_Badge_HandlingFeedPatientAnimals>Корм. больных</CBP_Badge_HandlingFeedPatientAnimals>
+  <CBP_Badge_Milk>Дойка</CBP_Badge_Milk>
+  <CBP_Badge_Shear>Стрижка</CBP_Badge_Shear>
+  <CBP_Badge_Slaughter>Забой</CBP_Badge_Slaughter>
+  <CBP_Badge_Tame>Приручение</CBP_Badge_Tame>
+  <CBP_Badge_Train>Дрессировка</CBP_Badge_Train>
+  <CBP_Badge_ReleaseToWild>На волю</CBP_Badge_ReleaseToWild>
+  <CBP_Badge_HunterHunt>Охота</CBP_Badge_HunterHunt>
+  <CBP_Badge_Fish>Рыбалка</CBP_Badge_Fish>
+  <CBP_Badge_DoBillsCook>Готовка</CBP_Badge_DoBillsCook>
+  <CBP_Badge_DoBillsCookCampfire>На костре</CBP_Badge_DoBillsCookCampfire>
+  <CBP_Badge_DoBillsButcherFlesh>Разделка</CBP_Badge_DoBillsButcherFlesh>
+  <CBP_Badge_DoBillsBrew>Пивоварение</CBP_Badge_DoBillsBrew>
+  <CBP_Badge_FixBrokenDownBuilding>Починка</CBP_Badge_FixBrokenDownBuilding>
+  <CBP_Badge_Repair>Ремонт</CBP_Badge_Repair>
+  <CBP_Badge_ConstructFinishFrames>Стройка</CBP_Badge_ConstructFinishFrames>
+  <CBP_Badge_ConstructDeliverResourcesToFrames>Ресурсы в каркас</CBP_Badge_ConstructDeliverResourcesToFrames>
+  <CBP_Badge_DeliverResourcesToFrames>Ресурсы в каркас</CBP_Badge_DeliverResourcesToFrames>
+  <CBP_Badge_ConstructDeliverResourcesToBlueprints>Ресурсы в чертёж</CBP_Badge_ConstructDeliverResourcesToBlueprints>
+  <CBP_Badge_DeliverResourcesToBlueprints>Ресурсы в чертёж</CBP_Badge_DeliverResourcesToBlueprints>
+  <CBP_Badge_BuildRoofs>Крыша</CBP_Badge_BuildRoofs>
+  <CBP_Badge_RemoveRoofs>Снос крыши</CBP_Badge_RemoveRoofs>
+  <CBP_Badge_Deconstruct>Разборка</CBP_Badge_Deconstruct>
+  <CBP_Badge_DeconstructForBlueprint>Расчистка</CBP_Badge_DeconstructForBlueprint>
+  <CBP_Badge_Uninstall>Демонтаж</CBP_Badge_Uninstall>
+  <CBP_Badge_ConstructRemoveFloors>Снять пол</CBP_Badge_ConstructRemoveFloors>
+  <CBP_Badge_ConstructRemoveFoundations>Снять мост</CBP_Badge_ConstructRemoveFoundations>
+  <CBP_Badge_ConstructSmoothFloors>Гладкий пол</CBP_Badge_ConstructSmoothFloors>
+  <CBP_Badge_ConstructSmoothWalls>Гладкая стена</CBP_Badge_ConstructSmoothWalls>
+  <CBP_Badge_FillIn>Засыпать</CBP_Badge_FillIn>
+  <CBP_Badge_GrowerHarvest>Сбор урожая</CBP_Badge_GrowerHarvest>
+  <CBP_Badge_GrowerSow>Посев</CBP_Badge_GrowerSow>
+  <CBP_Badge_PlantSeed>Посадка семян</CBP_Badge_PlantSeed>
+  <CBP_Badge_Replant>Пересадка</CBP_Badge_Replant>
+  <CBP_Badge_ExtractTree>Выкопать</CBP_Badge_ExtractTree>
+  <CBP_Badge_PlantsCut>Вырубка</CBP_Badge_PlantsCut>
+  <CBP_Badge_PruneGauranlenTree>Уход за древом</CBP_Badge_PruneGauranlenTree>
+  <CBP_Badge_Mine>Копка</CBP_Badge_Mine>
+  <CBP_Badge_Drill>Глубинный бур</CBP_Badge_Drill>
+  <CBP_Badge_RepairMech>Ремонт меха</CBP_Badge_RepairMech>
+  <CBP_Badge_DoBillsFabricationBench>Сборка</CBP_Badge_DoBillsFabricationBench>
+  <CBP_Badge_DoBillsMachiningTable>Механика</CBP_Badge_DoBillsMachiningTable>
+  <CBP_Badge_DoBillsMakeWeapons>Ковка</CBP_Badge_DoBillsMakeWeapons>
+  <CBP_Badge_DoBillsMakeApparel>Пошив</CBP_Badge_DoBillsMakeApparel>
+  <CBP_Badge_DoBillsProduceDrugs>Синтез</CBP_Badge_DoBillsProduceDrugs>
+  <CBP_Badge_DoBillsRefinery>Переработка</CBP_Badge_DoBillsRefinery>
+  <CBP_Badge_DoBillsMechGestator>Гестатор</CBP_Badge_DoBillsMechGestator>
+  <CBP_Badge_DoBillsSubcoreEncoder>Ядро меха</CBP_Badge_DoBillsSubcoreEncoder>
+  <CBP_Badge_DoBillsBioferriteShaper>Биоферрит</CBP_Badge_DoBillsBioferriteShaper>
+  <CBP_Badge_DoBillsSerumCentrifuge>Сыворотка</CBP_Badge_DoBillsSerumCentrifuge>
+  <CBP_Badge_DoBillsSmelter>Плавка</CBP_Badge_DoBillsSmelter>
+  <CBP_Badge_DoBillsStonecut>Камнетёс</CBP_Badge_DoBillsStonecut>
+  <CBP_Badge_DoBillsUseCraftingSpot>Ремесло</CBP_Badge_DoBillsUseCraftingSpot>
+  <CBP_Badge_DoBillsSculpt>Скульптура</CBP_Badge_DoBillsSculpt>
+  <CBP_Badge_PaintBuilding>Покраска стен</CBP_Badge_PaintBuilding>
+  <CBP_Badge_PaintFloor>Покраска пола</CBP_Badge_PaintFloor>
+  <CBP_Badge_RemovePaintBuilding>Смыть краску</CBP_Badge_RemovePaintBuilding>
+  <CBP_Badge_RemovePaintFloor>Смыть с пола</CBP_Badge_RemovePaintFloor>
+  <CBP_Badge_Flick>Переключатель</CBP_Badge_Flick>
+  <CBP_Badge_ChangeTreeMode>Режим дриад</CBP_Badge_ChangeTreeMode>
+  <CBP_Badge_RearmTurrets>Перезарядка</CBP_Badge_RearmTurrets>
+  <CBP_Badge_Refuel>Заправка</CBP_Badge_Refuel>
+  <CBP_Badge_TakeEntityToHoldingPlatform>На платформу</CBP_Badge_TakeEntityToHoldingPlatform>
+  <CBP_Badge_TransferEntity>Перенос сущн.</CBP_Badge_TransferEntity>
+  <CBP_Badge_UnloadCarriers>Разгрузка</CBP_Badge_UnloadCarriers>
+  <CBP_Badge_HelpGatheringItemsForCaravan>В караван</CBP_Badge_HelpGatheringItemsForCaravan>
+  <CBP_Badge_LoadTransporters>В капсулу</CBP_Badge_LoadTransporters>
+  <CBP_Badge_HaulToPortal>Через портал</CBP_Badge_HaulToPortal>
+  <CBP_Badge_CookFillHopper>В дозатор</CBP_Badge_CookFillHopper>
+  <CBP_Badge_HaulGeneral>На склад</CBP_Badge_HaulGeneral>
+  <CBP_Badge_HaulMerge>Объединение</CBP_Badge_HaulMerge>
+  <CBP_Badge_Open>Открыть</CBP_Badge_Open>
+  <CBP_Badge_EjectFuel>Слив топлива</CBP_Badge_EjectFuel>
+  <CBP_Badge_HaulToBiosculpterPod>В биоскульптор</CBP_Badge_HaulToBiosculpterPod>
+  <CBP_Badge_HaulToGeneBank>В банк генов</CBP_Badge_HaulToGeneBank>
+  <CBP_Badge_HaulToGrowthVat>В чан роста</CBP_Badge_HaulToGrowthVat>
+  <CBP_Badge_CarryToGeneExtractor>Экстрактор</CBP_Badge_CarryToGeneExtractor>
+  <CBP_Badge_CarryToGrowthVat>В чан роста</CBP_Badge_CarryToGrowthVat>
+  <CBP_Badge_CarryToSubcoreScanner>В сканер ядер</CBP_Badge_CarryToSubcoreScanner>
+  <CBP_Badge_HaulMechsToCharger>На зарядку</CBP_Badge_HaulMechsToCharger>
+  <CBP_Badge_EmptyWasteContainer>Вынос отходов</CBP_Badge_EmptyWasteContainer>
+  <CBP_Badge_HaulToWastepackAtomizer>В атомайзер</CBP_Badge_HaulToWastepackAtomizer>
+  <CBP_Badge_HaulToCarrier>Ресурсы меху</CBP_Badge_HaulToCarrier>
+  <CBP_Badge_HaulToSubcoreScanner>В сканер ядер</CBP_Badge_HaulToSubcoreScanner>
+  <CBP_Badge_TakeBioferriteOutOfHarvester>Сбор биофер.</CBP_Badge_TakeBioferriteOutOfHarvester>
+  <CBP_Badge_EmptyEggBox>Сбор яиц</CBP_Badge_EmptyEggBox>
+  <CBP_Badge_TakeBeerOutOfFermentingBarrel>Забрать пиво</CBP_Badge_TakeBeerOutOfFermentingBarrel>
+  <CBP_Badge_FillFermentingBarrel>Залить сусло</CBP_Badge_FillFermentingBarrel>
+  <CBP_Badge_Strip>Снять одежду</CBP_Badge_Strip>
+  <CBP_Badge_HaulCorpses>Перенос трупа</CBP_Badge_HaulCorpses>
+  <CBP_Badge_DoBillsCremate>Кремация</CBP_Badge_DoBillsCremate>
+  <CBP_Badge_DoBillsHaulCampfire>Сжигание</CBP_Badge_DoBillsHaulCampfire>
+  <CBP_Badge_ExtractSkull>Извлечь череп</CBP_Badge_ExtractSkull>
+  <CBP_Badge_EnterGeneExtractor>В экстрактор</CBP_Badge_EnterGeneExtractor>
+  <CBP_Badge_EnterGrowthVat>В чан роста</CBP_Badge_EnterGrowthVat>
+  <CBP_Badge_EnterSubcoreScanner>В сканер ядер</CBP_Badge_EnterSubcoreScanner>
+  <CBP_Badge_CleanFilth>Уборка грязи</CBP_Badge_CleanFilth>
+  <CBP_Badge_CleanClearSnow>Расчистка снега</CBP_Badge_CleanClearSnow>
+  <CBP_Badge_CleanClearPollution>Очистка земли</CBP_Badge_CleanClearPollution>
+  <CBP_Badge_Research>Исследование</CBP_Badge_Research>
+  <CBP_Badge_GroundPenetratingScan>Геосканер</CBP_Badge_GroundPenetratingScan>
+  <CBP_Badge_LongRangeScan>Дальний сканер</CBP_Badge_LongRangeScan>
+  <CBP_Badge_Hack>Взлом</CBP_Badge_Hack>
+  <CBP_Badge_StudyInteract>Изучение</CBP_Badge_StudyInteract>
+  <CBP_Badge_StudyArchotechStructures>Архотех</CBP_Badge_StudyArchotechStructures>
+  <CBP_Badge_CreateXenogerm>Ксеногерм</CBP_Badge_CreateXenogerm>
+
+  <!-- Fallback Animation Badges for Modded WorkGivers -->
+  <CBP_BadgeFallback_Work>Работа</CBP_BadgeFallback_Work>
+  <CBP_BadgeFallback_Extinguish>Тушение</CBP_BadgeFallback_Extinguish>
+  <CBP_BadgeFallback_Carry>Перенос</CBP_BadgeFallback_Carry>
+  <CBP_BadgeFallback_To_bed>В койку</CBP_BadgeFallback_To_bed>
+  <CBP_BadgeFallback_Tending>Лечение</CBP_BadgeFallback_Tending>
+  <CBP_BadgeFallback_Warden>Работа с пленными</CBP_BadgeFallback_Warden>
+  <CBP_BadgeFallback_Childcare>Уход за детьми</CBP_BadgeFallback_Childcare>
+  <CBP_BadgeFallback_Hunting>Охота</CBP_BadgeFallback_Hunting>
+  <CBP_BadgeFallback_Fishing>Рыбалка</CBP_BadgeFallback_Fishing>
+  <CBP_BadgeFallback_Animals>Животные</CBP_BadgeFallback_Animals>
+  <CBP_BadgeFallback_Sow_Harvest>Посев/сбор</CBP_BadgeFallback_Sow_Harvest>
+  <CBP_BadgeFallback_Plant_work>Работа с растениями</CBP_BadgeFallback_Plant_work>
+  <CBP_BadgeFallback_Mining>Копка</CBP_BadgeFallback_Mining>
+  <CBP_BadgeFallback_Cleaning>Уборка</CBP_BadgeFallback_Cleaning>
+  <CBP_BadgeFallback_Strip>Снять одежду</CBP_BadgeFallback_Strip>
+  <CBP_BadgeFallback_Haul_corpse>Перенос трупа</CBP_BadgeFallback_Haul_corpse>
+  <CBP_BadgeFallback_Flick_switch>Переключатель</CBP_BadgeFallback_Flick_switch>
+  <CBP_BadgeFallback_Research>Исследование</CBP_BadgeFallback_Research>
+  <CBP_BadgeFallback_Cooking>Готовка</CBP_BadgeFallback_Cooking>
+  <CBP_BadgeFallback_Crafting>Изготовление</CBP_BadgeFallback_Crafting>
+  <CBP_BadgeFallback_Painting>Покраска</CBP_BadgeFallback_Painting>
+  <CBP_BadgeFallback_Construction>Строительство</CBP_BadgeFallback_Construction>
+  <CBP_BadgeFallback_Take>Забрать</CBP_BadgeFallback_Take>
+  <CBP_BadgeFallback_Refuel>Заправка</CBP_BadgeFallback_Refuel>
+  <CBP_BadgeFallback_Task>Задача</CBP_BadgeFallback_Task>
+</LanguageData>

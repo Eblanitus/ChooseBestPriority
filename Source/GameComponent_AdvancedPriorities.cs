@@ -41,21 +41,21 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
     public const string EmergencyProfileId = "emergency";
     public const string CustomProfileId = "custom";
 
-    private static readonly (string Id, string Label, string[] WorkTypeDefNames, string? PrimarySkill)[] GroupSpecs =
+    private static readonly (string Id, string LabelKey, string[] WorkTypeDefNames, string? PrimarySkill)[] GroupSpecs =
     {
-        ("CBP_Firefighter", "Пожарный", new[] { "Firefighter" }, null),
-        ("CBP_Rest", "Отдых", new[] { "Patient", "PatientBedRest" }, null),
-        ("CBP_Doctor", "Врач", new[] { "Doctor" }, "Medicine"),
-        ("CBP_Warden", "Староста", new[] { "Childcare", "Warden" }, "Social"),
-        ("CBP_Animals", "Животновод", new[] { "Handling", "Hunting", "Fishing" }, "Animals"),
-        ("CBP_Cooking", "Повар", new[] { "Cooking" }, "Cooking"),
-        ("CBP_Construction", "Строитель", new[] { "Construction" }, "Construction"),
-        ("CBP_Farming", "Фермер", new[] { "Growing", "PlantCutting" }, "Plants"),
-        ("CBP_Mining", "Шахтёр", new[] { "Mining" }, "Mining"),
-        ("CBP_Crafting", "Ремесло", new[] { "Crafting", "Smithing", "Tailoring", "Art" }, "Crafting"),
-        ("CBP_Hauling", "Носильщик", new[] { "Hauling", "BasicWorker" }, null),
-        ("CBP_Cleaning", "Уборщик", new[] { "Cleaning" }, null),
-        ("CBP_Research", "Учёный", new[] { "Research", "DarkStudy" }, "Intellectual")
+        ("CBP_Firefighter", "CBP_Group_Firefighter", new[] { "Firefighter" }, null),
+        ("CBP_Rest", "CBP_Group_Rest", new[] { "Patient", "PatientBedRest" }, null),
+        ("CBP_Doctor", "CBP_Group_Doctor", new[] { "Doctor" }, "Medicine"),
+        ("CBP_Warden", "CBP_Group_Warden", new[] { "Childcare", "Warden" }, "Social"),
+        ("CBP_Animals", "CBP_Group_Animals", new[] { "Handling", "Hunting", "Fishing" }, "Animals"),
+        ("CBP_Cooking", "CBP_Group_Cooking", new[] { "Cooking" }, "Cooking"),
+        ("CBP_Construction", "CBP_Group_Construction", new[] { "Construction" }, "Construction"),
+        ("CBP_Farming", "CBP_Group_Farming", new[] { "Growing", "PlantCutting" }, "Plants"),
+        ("CBP_Mining", "CBP_Group_Mining", new[] { "Mining" }, "Mining"),
+        ("CBP_Crafting", "CBP_Group_Crafting", new[] { "Crafting", "Smithing", "Tailoring", "Art" }, "Crafting"),
+        ("CBP_Hauling", "CBP_Group_Hauling", new[] { "Hauling", "BasicWorker" }, null),
+        ("CBP_Cleaning", "CBP_Group_Cleaning", new[] { "Cleaning" }, null),
+        ("CBP_Research", "CBP_Group_Research", new[] { "Research", "DarkStudy" }, "Intellectual")
     };
 
     private static readonly Dictionary<string, string[]> DefaultSubtaskOrderByGroup = new(StringComparer.Ordinal)
@@ -188,6 +188,8 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
 
     public GameComponent_AdvancedPriorities(Game game)
     {
+        WorkTabHoverState.Reset();
+        SubtaskTooltipAnimator.Reset();
     }
 
     public override void ExposeData()
@@ -206,6 +208,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             _profiles ??= new List<ColonyPriorityProfile>();
+            _profiles.RemoveAll(p => p == null);
             _collapsedGroups = _scribeCollapsedGroups != null
                 ? new HashSet<string>(_scribeCollapsedGroups, StringComparer.Ordinal)
                 : new HashSet<string>(StringComparer.Ordinal);
@@ -261,7 +264,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         _runtimeCache.Clear();
         if (_advancedModeEnabled)
         {
-            foreach (var pawn in GetAllPlayerColonists())
+            foreach (var pawn in GetAllPlayerColonistsAllMaps())
             {
                 GetOrCreatePawnConfig(pawn);
             }
@@ -276,7 +279,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         EnsureBuiltInProfiles();
         if (enabled)
         {
-            foreach (var pawn in GetAllPlayerColonists())
+            foreach (var pawn in GetAllPlayerColonistsAllMaps())
             {
                 GetOrCreatePawnConfig(pawn);
             }
@@ -304,7 +307,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         if (string.Equals(_activeProfileId, profileId, StringComparison.Ordinal)) return;
 
         _activeProfileId = profileId;
-        foreach (var pawn in GetAllPlayerColonists())
+        foreach (var pawn in GetAllPlayerColonistsAllMaps())
         {
             GetOrCreatePawnConfig(pawn);
         }
@@ -315,7 +318,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
     public ColonyPriorityProfile CreateProfile(string name, string? copyFromId = null)
     {
         EnsureBuiltInProfiles();
-        var cleanName = string.IsNullOrWhiteSpace(name) ? "Новый профиль" : name.Trim();
+        var cleanName = string.IsNullOrWhiteSpace(name) ? "CBP_Profile_NewDefault".Translate().Resolve() : name.Trim();
         var id = "prof_" + Guid.NewGuid().ToString("N").Substring(0, 8);
         var source = copyFromId != null
             ? _profiles.FirstOrDefault(p => string.Equals(p.Id, copyFromId, StringComparison.Ordinal))
@@ -343,7 +346,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         var dst = _profiles.FirstOrDefault(p => string.Equals(p.Id, targetProfileId, StringComparison.Ordinal));
         if (src == null || dst == null) return;
 
-        dst.Pawns.Clear();
+        dst.ClearPawns();
         foreach (var p in src.Pawns)
         {
             dst.UpsertPawnConfig(p.CloneFor(p.PawnId));
@@ -476,10 +479,6 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
             if (!string.IsNullOrEmpty(areaId) && allAreas != null)
             {
                 area = FindAreaById(allAreas, areaId);
-                if (area == null && map != null)
-                {
-                    cfg.SetSubtaskAreaId(wgDef.defName, null);
-                }
             }
 
             candidates.Add((worker, prio, groupIdx, subIdx, area));
@@ -614,12 +613,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         var areas = map?.areaManager?.AllAreas;
         if (areas == null) return null;
 
-        var area = FindAreaById(areas, areaId);
-        if (area == null)
-        {
-            cfg.SetSubtaskAreaId(wg.defName, null);
-        }
-        return area;
+        return FindAreaById(areas, areaId);
     }
 
     public void SetSubtaskArea(Pawn pawn, WorkGiverDef wg, Area? area)
@@ -909,7 +903,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         var settings = ChooseBestPriorityMod.Settings;
         settings.EnsureDefaultRolePresets();
         var cfg = GetOrCreatePawnConfig(sourcePawn);
-        var cleanName = string.IsNullOrWhiteSpace(name) ? $"Пресет ({sourcePawn.LabelShortCap})" : name.Trim();
+        var cleanName = string.IsNullOrWhiteSpace(name) ? "CBP_Preset_DefaultName".Translate(sourcePawn.LabelShortCap).Resolve() : name.Trim();
         var preset = new PawnRolePreset
         {
             Id = "role_" + Guid.NewGuid().ToString("N").Substring(0, 8),
@@ -958,9 +952,9 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
         var spots = new List<CriticalWorkBlindSpot>();
         if (list.Count == 0) return spots;
 
-        CheckCriticalWork(list, "Firefighter", "Пожар", "Никто не назначен на тушение пожаров", spots);
-        CheckCriticalWork(list, "Doctor", "Врач", "Никто не назначен на лечение раненых", spots);
-        CheckCriticalWork(list, "Cooking", "Повар", "Никто не назначен на приготовление еды", spots);
+        CheckCriticalWork(list, "Firefighter", "CBP_BlindSpot_Fire_Label".Translate().Resolve(), "CBP_BlindSpot_Fire_Reason".Translate().Resolve(), spots);
+        CheckCriticalWork(list, "Doctor", "CBP_BlindSpot_Doctor_Label".Translate().Resolve(), "CBP_BlindSpot_Doctor_Reason".Translate().Resolve(), spots);
+        CheckCriticalWork(list, "Cooking", "CBP_BlindSpot_Cook_Label".Translate().Resolve(), "CBP_BlindSpot_Cook_Reason".Translate().Resolve(), spots);
 
         return spots;
     }
@@ -1064,7 +1058,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
                 ? DefDatabase<SkillDef>.GetNamedSilentFail(spec.PrimarySkill)
                 : null;
 
-            var group = new PriorityWorkGroupDef(spec.Id, spec.Label, wts, givers, primarySkill, isModGroup: false);
+            var group = new PriorityWorkGroupDef(spec.Id, spec.LabelKey.Translate().Resolve(), wts, givers, primarySkill, isModGroup: false);
             RegisterWorkGroup(group);
         }
 
@@ -1269,7 +1263,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
             _profiles.Insert(0, new ColonyPriorityProfile
             {
                 Id = DefaultProfileId,
-                Name = "Обычный",
+                Name = "CBP_Profile_Normal".Translate().Resolve(),
                 IsBuiltIn = true
             });
         }
@@ -1278,7 +1272,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
             _profiles.Insert(Math.Min(1, _profiles.Count), new ColonyPriorityProfile
             {
                 Id = EmergencyProfileId,
-                Name = "После рейда / ЧП",
+                Name = "CBP_Profile_Emergency".Translate().Resolve(),
                 IsBuiltIn = true
             });
         }
@@ -1287,7 +1281,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
             _profiles.Insert(Math.Min(2, _profiles.Count), new ColonyPriorityProfile
             {
                 Id = CustomProfileId,
-                Name = "Свой профиль",
+                Name = "CBP_Profile_Custom".Translate().Resolve(),
                 IsBuiltIn = true
             });
         }
@@ -1309,12 +1303,49 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
             {
                 yield return p;
             }
+            if (ModsConfig.IdeologyActive)
+            {
+                foreach (var s in Find.CurrentMap.mapPawns.SlavesOfColonySpawned)
+                {
+                    yield return s;
+                }
+            }
         }
         else if (PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists != null)
         {
             foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
             {
                 yield return p;
+            }
+        }
+    }
+
+    public static IEnumerable<Pawn> GetAllPlayerColonistsAllMaps()
+    {
+        var seen = new HashSet<int>();
+        if (Find.Maps != null)
+        {
+            foreach (var map in Find.Maps)
+            {
+                if (map?.mapPawns == null) continue;
+                foreach (var p in map.mapPawns.FreeColonists)
+                {
+                    if (p != null && seen.Add(p.thingIDNumber)) yield return p;
+                }
+                if (ModsConfig.IdeologyActive)
+                {
+                    foreach (var s in map.mapPawns.SlavesOfColonySpawned)
+                    {
+                        if (s != null && seen.Add(s.thingIDNumber)) yield return s;
+                    }
+                }
+            }
+        }
+        if (PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists != null)
+        {
+            foreach (var p in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists)
+            {
+                if (p != null && seen.Add(p.thingIDNumber)) yield return p;
             }
         }
     }
@@ -1327,7 +1358,7 @@ public sealed class GameComponent_AdvancedPriorities : GameComponent
 
     public static void MarkAllColonistsWorkDirty()
     {
-        foreach (var pawn in GetAllPlayerColonists())
+        foreach (var pawn in GetAllPlayerColonistsAllMaps())
         {
             MarkPawnWorkDirty(pawn);
         }

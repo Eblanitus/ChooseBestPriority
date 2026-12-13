@@ -38,11 +38,6 @@ public sealed class Window_AdvancedPriorities : Window
     private static readonly Color TextMuted = PriorityUiSkin.TextMuted;
     private static readonly Color EmergencyTagColor = PriorityUiSkin.Danger;
 
-    // Muted dark-red blind-spot banner
-    private static readonly Color WarnBg = new(185f / 255f, 52f / 255f, 66f / 255f, 0.22f);
-    private static readonly Color WarnBorder = new(220f / 255f, 88f / 255f, 100f / 255f, 0.55f);
-    private static readonly Color WarnText = new(1f, 224f / 255f, 228f / 255f, 1f);
-
     private Pawn? _selectedPawn;
     private string _search = string.Empty;
     private bool _hideDisabled;
@@ -128,7 +123,7 @@ public sealed class Window_AdvancedPriorities : Window
         }
         else
         {
-            DrawLabel(rightRect, "Нет доступных поселенцев для настройки.", TextAnchor.MiddleCenter, TextDim, GameFont.Medium);
+            DrawLabel(rightRect, "CBP_Window_NoColonists".Translate(), TextAnchor.MiddleCenter, TextDim, GameFont.Medium);
         }
 
         // Global mouse-up guard so dragging released outside scroll view always terminates cleanly
@@ -152,51 +147,15 @@ public sealed class Window_AdvancedPriorities : Window
         Text.Font = GameFont.Small;
 
         var curX = rect.x + 12f;
-        const string titleText = "Продвинутые приоритеты";
+        var titleText = "CBP_Window_Title".Translate().Resolve();
         var titleW = PriorityUiSkin.MeasureTextWidth(titleText, 14, FontStyle.Bold) + 8f;
         PriorityUiSkin.DrawText(new Rect(curX, rect.y, titleW, rect.height), titleText, 14, FontStyle.Bold, TextAnchor.MiddleLeft, Color.white);
         curX += titleW + 14f;
 
         var closeRect = new Rect(rect.xMax - 34f, rect.y + 8f, 26f, 26f);
-        if (PriorityUiSkin.CloseButton(closeRect, "Закрыть"))
+        if (PriorityUiSkin.CloseButton(closeRect, "CBP_Window_Close".Translate().Resolve()))
         {
             Close();
-        }
-
-        // Blind-spot indicator between title and close button
-        var blindSpots = comp.GetBlindSpots(colonists);
-        var blindMaxW = closeRect.x - 14f - curX;
-        if (blindMaxW >= 140f)
-        {
-            var blindRect = new Rect(curX, rect.y + 8f, blindMaxW, 26f);
-            if (blindSpots.Count > 0)
-            {
-                var summary = "⚠ Слепые зоны: " + string.Join(", ", blindSpots.Select(b => b.Label));
-                Widgets.DrawBoxSolid(blindRect, WarnBg);
-                PriorityUiSkin.DrawOnePixelBorder(blindRect, WarnBorder);
-                Widgets.DrawBoxSolid(new Rect(blindRect.x, blindRect.y, 3f, blindRect.height), PriorityUiSkin.Danger);
-                PriorityUiSkin.DrawText(
-                    new Rect(blindRect.x + 10f, blindRect.y, Mathf.Max(20f, blindRect.width - 16f), blindRect.height),
-                    summary,
-                    12,
-                    FontStyle.Normal,
-                    TextAnchor.MiddleLeft,
-                    WarnText,
-                    ellipsize: true);
-                var tip = string.Join("\n", blindSpots.Select(b => $"• {b.Label}: {b.Reason}"));
-                TooltipHandler.TipRegion(blindRect, tip);
-            }
-            else
-            {
-                PriorityUiSkin.DrawText(
-                    blindRect,
-                    "✓ Критические задачи закрыты",
-                    12,
-                    FontStyle.Normal,
-                    TextAnchor.MiddleLeft,
-                    TextDim,
-                    ellipsize: true);
-            }
         }
 
         Text.Font = prevFont;
@@ -212,25 +171,28 @@ public sealed class Window_AdvancedPriorities : Window
         var rowY = rect.y + 5f;
         const float ctrlH = 26f;
 
-        const float hideW = 126f;
-        var collapseW = Mathf.Max(104f, PriorityUiSkin.MeasureTextWidth("Свернуть всё", 12, FontStyle.Normal) + 20f);
-        var expandW = Mathf.Max(110f, PriorityUiSkin.MeasureTextWidth("Раскрыть всё", 12, FontStyle.Normal) + 20f);
+        var hideLabel = "CBP_Window_HideDisabled".Translate().Resolve();
+        var collapseLabel = "CBP_Window_CollapseAll".Translate().Resolve();
+        var expandLabel = "CBP_Window_ExpandAll".Translate().Resolve();
+        var hideW = Mathf.Max(126f, PriorityUiSkin.MeasureTextWidth(hideLabel, 12, FontStyle.Normal) + 34f);
+        var collapseW = Mathf.Max(104f, PriorityUiSkin.MeasureTextWidth(collapseLabel, 12, FontStyle.Normal) + 20f);
+        var expandW = Mathf.Max(110f, PriorityUiSkin.MeasureTextWidth(expandLabel, 12, FontStyle.Normal) + 20f);
 
         var hideRect = new Rect(rect.xMax - 12f - hideW, rowY, hideW, ctrlH);
         PriorityUiSkin.Checkbox(
             hideRect,
-            "Скрыть выкл.",
+            hideLabel,
             ref _hideDisabled,
-            "Скрыть или показать недоступные для этой пешки работы");
+            "CBP_Window_HideDisabledTip".Translate().Resolve());
 
         var collapseRect = new Rect(hideRect.x - 8f - collapseW, rowY, collapseW, ctrlH);
-        if (PriorityUiSkin.TacticalButton(collapseRect, "Свернуть всё"))
+        if (PriorityUiSkin.TacticalButton(collapseRect, collapseLabel))
         {
             comp.CollapseAllGroups();
         }
 
         var expandRect = new Rect(collapseRect.x - 6f - expandW, rowY, expandW, ctrlH);
-        if (PriorityUiSkin.TacticalButton(expandRect, "Раскрыть всё"))
+        if (PriorityUiSkin.TacticalButton(expandRect, expandLabel))
         {
             comp.ExpandAllGroups();
         }
@@ -250,13 +212,13 @@ public sealed class Window_AdvancedPriorities : Window
             new Rect(rect.x, rect.y, inputW, rect.height),
             _search,
             "CbpPrioSearch",
-            placeholder: "Поиск работы…",
+            placeholder: "CBP_Window_SearchPlaceholder".Translate().Resolve(),
             fontSize: 12);
 
         if (hasText)
         {
             var clearRect = new Rect(rect.xMax - 26f, rect.y, 26f, rect.height);
-            if (PriorityUiSkin.FlatIconButton(clearRect, "×", "Очистить поиск"))
+            if (PriorityUiSkin.FlatIconButton(clearRect, "×", "CBP_Window_ClearSearch".Translate().Resolve()))
             {
                 _search = string.Empty;
             }
@@ -270,7 +232,7 @@ public sealed class Window_AdvancedPriorities : Window
         PriorityUiSkin.DrawDivider(headerRect.x, headerRect.yMax - 1f, headerRect.width);
         PriorityUiSkin.DrawText(
             new Rect(headerRect.x + 12f, headerRect.y, headerRect.width - 24f, headerRect.height),
-            $"Поселенцы ({colonists.Count})",
+            "CBP_Window_ColonistsCount".Translate(colonists.Count).Resolve(),
             12,
             FontStyle.Bold,
             TextAnchor.MiddleLeft,
@@ -361,13 +323,13 @@ public sealed class Window_AdvancedPriorities : Window
         var footInner = new Rect(footRect.x + 10f, footRect.y + 8f, footRect.width - 20f, footRect.height - 16f);
 
         const float saveBtnW = 96f;
-        PriorityUiSkin.DrawText(new Rect(footInner.x, footInner.y, footInner.width - saveBtnW - 6f, 22f), "Пресеты ролей", 11, FontStyle.Normal, TextAnchor.MiddleLeft, TextDim);
+        PriorityUiSkin.DrawText(new Rect(footInner.x, footInner.y, footInner.width - saveBtnW - 6f, 22f), "CBP_Window_RolePresets".Translate().Resolve(), 11, FontStyle.Normal, TextAnchor.MiddleLeft, TextDim);
 
         var savePresetRect = new Rect(footInner.xMax - saveBtnW, footInner.y, saveBtnW, 22f);
-        if (PriorityUiSkin.TacticalButton(savePresetRect, "+ Сохранить", enabled: _selectedPawn != null, fontSize: 11) && _selectedPawn != null)
+        if (PriorityUiSkin.TacticalButton(savePresetRect, "CBP_Window_SavePreset".Translate().Resolve(), enabled: _selectedPawn != null, fontSize: 11) && _selectedPawn != null)
         {
             var pawn = _selectedPawn;
-            Find.WindowStack.Add(new Dialog_PriorityTextInput("Сохранить пресет роли", pawn.LabelShortCap, name =>
+            Find.WindowStack.Add(new Dialog_PriorityTextInput("CBP_Window_SavePresetTitle".Translate().Resolve(), pawn.LabelShortCap, name =>
             {
                 comp.SaveCustomRolePreset(name, pawn);
             }));
@@ -380,7 +342,7 @@ public sealed class Window_AdvancedPriorities : Window
 
         if (presets.Count == 0)
         {
-            PriorityUiSkin.DrawText(gridRect, "Нет пресетов", 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
+            PriorityUiSkin.DrawText(gridRect, "CBP_Window_NoPresets".Translate().Resolve(), 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
         }
         else
         {
@@ -432,8 +394,8 @@ public sealed class Window_AdvancedPriorities : Window
                             TextAnchor.MiddleCenter,
                             hoverDel ? PriorityUiSkin.Danger : TextMuted);
 
-                        TooltipHandler.TipRegion(applyRect, $"Применить пресет «{preset.Name}»");
-                        TooltipHandler.TipRegion(delRect, $"Удалить пресет «{preset.Name}»");
+                        TooltipHandler.TipRegion(applyRect, "CBP_Window_ApplyPresetTip".Translate(preset.Name).Resolve());
+                        TooltipHandler.TipRegion(delRect, "CBP_Window_DeletePresetTip".Translate(preset.Name).Resolve());
 
                         if (Widgets.ButtonInvisible(delRect))
                         {
@@ -462,14 +424,14 @@ public sealed class Window_AdvancedPriorities : Window
 
         var cpColW = (footInner.width - 6f) * 0.5f;
         var copyRect = new Rect(footInner.x, cpY, cpColW, cpRowH);
-        if (PriorityUiSkin.TacticalButton(copyRect, "Копировать", enabled: _selectedPawn != null, fontSize: 12) && _selectedPawn != null)
+        if (PriorityUiSkin.TacticalButton(copyRect, "CBP_Window_Copy".Translate().Resolve(), enabled: _selectedPawn != null, fontSize: 12) && _selectedPawn != null)
         {
             comp.CopyPawnToClipboard(_selectedPawn);
             SoundDefOf.Click.PlayOneShotOnCamera();
         }
 
         var pasteRect = new Rect(copyRect.xMax + 6f, cpY, cpColW, cpRowH);
-        if (PriorityUiSkin.TacticalButton(pasteRect, "Вставить", enabled: comp.HasClipboard && _selectedPawn != null, fontSize: 12) && _selectedPawn != null)
+        if (PriorityUiSkin.TacticalButton(pasteRect, "CBP_Window_Paste".Translate().Resolve(), enabled: comp.HasClipboard && _selectedPawn != null, fontSize: 12) && _selectedPawn != null)
         {
             comp.PasteClipboardToPawn(_selectedPawn);
             SoundDefOf.Click.PlayOneShotOnCamera();
@@ -490,16 +452,16 @@ public sealed class Window_AdvancedPriorities : Window
 
         const float resetW = 86f;
         var resetRect = new Rect(inner.x + colAreaX - 10f - resetW, headerRect.y + 3f, resetW, 22f);
-        if (PriorityUiSkin.DropdownButton(resetRect, "Сброс", tooltip: "Сбросить порядок групп и подзадач к стандартному порядку"))
+        if (PriorityUiSkin.DropdownButton(resetRect, "CBP_Window_Reset".Translate().Resolve(), tooltip: "CBP_Window_ResetTip".Translate().Resolve()))
         {
             var options = new List<FloatMenuOption>
             {
-                new($"Сбросить порядок для {pawn.LabelShortCap}", () =>
+                new("CBP_Window_ResetOrderFor".Translate(pawn.LabelShortCap).Resolve(), () =>
                 {
                     comp.ResetPawnToDefault(pawn, resetPrioritiesAndAreas: false);
                     SoundDefOf.Click.PlayOneShotOnCamera();
                 }),
-                new($"Сбросить всё для {pawn.LabelShortCap} (порядок и приоритеты)", () =>
+                new("CBP_Window_ResetAllFor".Translate(pawn.LabelShortCap).Resolve(), () =>
                 {
                     comp.ResetPawnToDefault(pawn, resetPrioritiesAndAreas: true);
                     SoundDefOf.Click.PlayOneShotOnCamera();
@@ -508,7 +470,7 @@ public sealed class Window_AdvancedPriorities : Window
             PriorityUiSkin.OpenDropdownMenu(options);
         }
 
-        var titlePrefix = $"Приоритеты: {pawn.LabelShortCap}";
+        var titlePrefix = "CBP_Window_PrioritiesFor".Translate(pawn.LabelShortCap).Resolve();
         var titlePrefixW = PriorityUiSkin.MeasureTextWidth(titlePrefix, 12, FontStyle.Bold) + 4f;
         var titleAvailW = Mathf.Max(80f, resetRect.x - 10f - inner.x);
         PriorityUiSkin.DrawText(
@@ -526,7 +488,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             PriorityUiSkin.DrawText(
                 new Rect(hintX, headerRect.y, hintW, headerRect.height),
-                "(1 макс. · 9 мин. · 0 выкл.)",
+                "CBP_Window_ScaleHint".Translate().Resolve(),
                 11,
                 FontStyle.Normal,
                 TextAnchor.MiddleLeft,
@@ -534,9 +496,9 @@ public sealed class Window_AdvancedPriorities : Window
                 ellipsize: true);
         }
 
-        PriorityUiSkin.DrawText(new Rect(inner.x + colAreaX, headerRect.y, AreaColW, headerRect.height), "Область", 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
-        PriorityUiSkin.DrawText(new Rect(inner.x + colSkillX, headerRect.y, SkillColW - 6f, headerRect.height), "Навык", 11, FontStyle.Normal, TextAnchor.MiddleRight, TextMuted);
-        PriorityUiSkin.DrawText(new Rect(inner.x + colPrioX - 6f, headerRect.y, PrioColW + 12f, headerRect.height), "Приор.", 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
+        PriorityUiSkin.DrawText(new Rect(inner.x + colAreaX, headerRect.y, AreaColW, headerRect.height), "CBP_Window_ColArea".Translate().Resolve(), 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
+        PriorityUiSkin.DrawText(new Rect(inner.x + colSkillX, headerRect.y, SkillColW - 6f, headerRect.height), "CBP_Window_ColSkill".Translate().Resolve(), 11, FontStyle.Normal, TextAnchor.MiddleRight, TextMuted);
+        PriorityUiSkin.DrawText(new Rect(inner.x + colPrioX - 6f, headerRect.y, PrioColW + 12f, headerRect.height), "CBP_Window_ColPrio".Translate().Resolve(), 11, FontStyle.Normal, TextAnchor.MiddleCenter, TextMuted);
 
         var listRect = new Rect(inner.x, headerRect.yMax + 6f, inner.width, Mathf.Max(80f, inner.yMax - (headerRect.yMax + 6f) - Pad));
 
@@ -692,7 +654,7 @@ public sealed class Window_AdvancedPriorities : Window
                 ellipsize: true);
             PriorityUiSkin.DrawText(
                 new Rect(rect.xMax - badgeW - 8f, rect.y, badgeW, rect.height),
-                "Недоступно",
+                "CBP_Window_Disabled".Translate().Resolve(),
                 11,
                 FontStyle.Normal,
                 TextAnchor.MiddleRight,
@@ -762,7 +724,7 @@ public sealed class Window_AdvancedPriorities : Window
 
         // Area Picker for whole merged group
         var groupArea = comp.GetGroupUniformArea(pawn, group, map, out var areaMixed);
-        DrawAreaButton(areaRect, groupArea, areaMixed, "Применить область ко всем доступным подзадачам группы", selectedArea =>
+        DrawAreaButton(areaRect, groupArea, areaMixed, "CBP_Window_GroupAreaTip".Translate().Resolve(), selectedArea =>
         {
             comp.SetGroupArea(pawn, group, selectedArea);
         }, assignableAreas);
@@ -776,7 +738,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             comp.SetGroupPriority(pawn, group, newPrio);
         });
-        TooltipHandler.TipRegion(prioBoxRect, "Общий приоритет группы (задаёт всем доступным подзадачам группы)");
+        TooltipHandler.TipRegion(prioBoxRect, "CBP_Window_GroupPrioTip".Translate().Resolve());
 
         TryStartDrag(rect, expRect, areaRect, prioBoxRect, isGroup: true, group, null);
     }
@@ -818,12 +780,24 @@ public sealed class Window_AdvancedPriorities : Window
         var hint = SubtaskTooltipAnimator.GetClarifyingHint(wg);
 
         var measuredTitleW = PriorityUiSkin.MeasureTextWidth(title, 12, FontStyle.Normal) + 8f;
-        var tagW = !subDisabled && wg.emergency ? 42f : 0f;
+        var emergTag = "CBP_Window_EmergencyTag".Translate().Resolve();
+        var emergTagW = PriorityUiSkin.MeasureTextWidth(emergTag, 11, FontStyle.Bold) + 8f;
+        var tagW = !subDisabled && wg.emergency ? emergTagW : 0f;
         var labelMaxX = subDisabled ? (rect.xMax - 100f) : (areaRect.x - 10f);
         var maxTitleW = Mathf.Max(80f, labelMaxX - curX - tagW);
         var titleColor = subDisabled ? TextMuted : (prio > 0 ? TextColor : TextDim);
 
-        if (string.IsNullOrEmpty(hint))
+        var inlineSuffix = !string.IsNullOrEmpty(hint) ? "— " + hint : null;
+        if (inlineSuffix == null)
+        {
+            var modSource = SubtaskTooltipAnimator.GetModSourceShortName(wg);
+            if (!string.IsNullOrEmpty(modSource))
+            {
+                inlineSuffix = $"[{modSource}]";
+            }
+        }
+
+        if (string.IsNullOrEmpty(inlineSuffix))
         {
             PriorityUiSkin.DrawText(
                 new Rect(curX, rect.y, maxTitleW, rect.height),
@@ -838,8 +812,8 @@ public sealed class Window_AdvancedPriorities : Window
             {
                 var tagX = curX + Mathf.Min(measuredTitleW, maxTitleW);
                 PriorityUiSkin.DrawText(
-                    new Rect(tagX, rect.y, 40f, rect.height),
-                    "[ЧП]",
+                    new Rect(tagX, rect.y, emergTagW, rect.height),
+                    emergTag,
                     11,
                     FontStyle.Bold,
                     TextAnchor.MiddleLeft,
@@ -862,22 +836,22 @@ public sealed class Window_AdvancedPriorities : Window
             if (!subDisabled && wg.emergency)
             {
                 PriorityUiSkin.DrawText(
-                    new Rect(afterTitleX, rect.y, 38f, rect.height),
-                    "[ЧП]",
+                    new Rect(afterTitleX, rect.y, emergTagW, rect.height),
+                    emergTag,
                     11,
                     FontStyle.Bold,
                     TextAnchor.MiddleLeft,
                     EmergencyTagColor);
-                afterTitleX += 42f;
+                afterTitleX += emergTagW;
             }
 
-            var hintX = afterTitleX + 8f;
+            var hintX = afterTitleX + 6f;
             var hintAvailW = labelMaxX - hintX;
             if (hintAvailW >= 36f)
             {
                 PriorityUiSkin.DrawText(
                     new Rect(hintX, rect.y, hintAvailW, rect.height),
-                    "— " + hint,
+                    inlineSuffix,
                     11,
                     FontStyle.Normal,
                     TextAnchor.MiddleLeft,
@@ -890,7 +864,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             PriorityUiSkin.DrawText(
                 new Rect(rect.xMax - 96f, rect.y, 88f, rect.height),
-                "Неспособ.",
+                "CBP_Window_Incapable".Translate().Resolve(),
                 11,
                 FontStyle.Normal,
                 TextAnchor.MiddleRight,
@@ -909,7 +883,7 @@ public sealed class Window_AdvancedPriorities : Window
 
         // Area Picker for this subtask
         var subtaskArea = comp.GetSubtaskArea(pawn, wg, map);
-        DrawAreaButton(areaRect, subtaskArea, mixed: false, "Область выполнения этой подзадачи (не ограничивает передвижение пешки)", selectedArea =>
+        DrawAreaButton(areaRect, subtaskArea, mixed: false, "CBP_Window_SubtaskAreaTip".Translate().Resolve(), selectedArea =>
         {
             comp.SetSubtaskArea(pawn, wg, selectedArea);
         }, assignableAreas);
@@ -1055,7 +1029,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             PriorityUiSkin.DrawText(
                 new Rect(rect.x + 6f, rect.y, Mathf.Max(10f, rect.width - 22f), rect.height),
-                "Разные зоны",
+                "CBP_Window_MixedAreas".Translate().Resolve(),
                 11,
                 FontStyle.Normal,
                 TextAnchor.MiddleCenter,
@@ -1075,7 +1049,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             PriorityUiSkin.DrawText(
                 new Rect(rect.x + 6f, rect.y, Mathf.Max(10f, rect.width - 22f), rect.height),
-                "Все зоны",
+                "CBP_Window_AllAreas".Translate().Resolve(),
                 11,
                 FontStyle.Normal,
                 TextAnchor.MiddleCenter,
@@ -1097,7 +1071,7 @@ public sealed class Window_AdvancedPriorities : Window
         {
             var options = new List<FloatMenuOption>
             {
-                new("Все зоны (без ограничения)", () => onSelected(null))
+                new("CBP_Window_AllAreasUnrestricted".Translate().Resolve(), () => onSelected(null))
             };
             foreach (var candidate in assignableAreas)
             {
@@ -1126,7 +1100,7 @@ public sealed class Window_AdvancedPriorities : Window
 
         var text = showSkillName
             ? $"{ShortSkillName(skillDef)} {rec.Level}"
-            : $"ур. {rec.Level}";
+            : "CBP_Window_LevelShort".Translate(rec.Level).Resolve();
 
         PriorityUiSkin.DrawText(
             new Rect(rect.x, rect.y, rect.width - 28f, rect.height),
@@ -1140,7 +1114,7 @@ public sealed class Window_AdvancedPriorities : Window
 
     private static string ShortSkillName(SkillDef skillDef)
     {
-        var label = skillDef.skillLabel.CapitalizeFirst();
+        var label = (skillDef.skillLabel ?? skillDef.defName).CapitalizeFirst();
         return label.Length > 7 ? label.Substring(0, 6) + "." : label;
     }
 
@@ -1233,7 +1207,7 @@ public sealed class Window_AdvancedPriorities : Window
             if (s.TotallyDisabled) continue;
             if (best == null || s.Level > best.Level) best = s;
         }
-        return best != null ? $"{best.def.skillLabel.CapitalizeFirst()} {best.Level}" : string.Empty;
+        return best != null ? $"{(best.def.skillLabel ?? best.def.defName).CapitalizeFirst()} {best.Level}" : string.Empty;
     }
 
     internal static bool FlatButton(Rect rect, string label, bool active = false, bool enabled = true) =>
@@ -1309,7 +1283,7 @@ internal sealed class Dialog_PriorityTextInput : Window
             Color.white,
             ellipsize: true);
 
-        if (PriorityUiSkin.CloseButton(new Rect(headerRect.xMax - 30f, headerRect.y + 4f, 24f, 24f), "Закрыть"))
+        if (PriorityUiSkin.CloseButton(new Rect(headerRect.xMax - 30f, headerRect.y + 4f, 24f, 24f), "CBP_Window_Close".Translate().Resolve()))
         {
             Close();
             return;
@@ -1335,14 +1309,14 @@ internal sealed class Dialog_PriorityTextInput : Window
         var cancelRect = new Rect(inRect.xMax - 14f - btnW * 2f - 8f, btnY, btnW, 26f);
         var okRect = new Rect(inRect.xMax - 14f - btnW, btnY, btnW, 26f);
 
-        if (PriorityUiSkin.TacticalButton(cancelRect, "Отмена"))
+        if (PriorityUiSkin.TacticalButton(cancelRect, "CBP_Dialog_Cancel".Translate().Resolve()))
         {
             Close();
             return;
         }
 
         var canConfirm = !string.IsNullOrWhiteSpace(_value);
-        if (PriorityUiSkin.PrimaryButton(okRect, "ОК", enabled: canConfirm) ||
+        if (PriorityUiSkin.PrimaryButton(okRect, "CBP_Dialog_OK".Translate().Resolve(), enabled: canConfirm) ||
             (canConfirm && Event.current.type == EventType.KeyDown &&
              (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter)))
         {

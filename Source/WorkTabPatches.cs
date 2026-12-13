@@ -27,6 +27,15 @@ internal static class WorkTabHoverState
     public static WorkTypeDef? ActiveWorkType;
     public static Pawn? NextPawn;
     public static WorkTypeDef? NextWorkType;
+
+    public static void Reset()
+    {
+        IsInWorkTab = false;
+        ActivePawn = null;
+        ActiveWorkType = null;
+        NextPawn = null;
+        NextWorkType = null;
+    }
 }
 
 [HarmonyPatch(typeof(MainTabWindow_Work), nameof(MainTabWindow_Work.DoWindowContents))]
@@ -83,6 +92,15 @@ internal static class Patch_MainTabWindow_Work_DoWindowContents
         DrawBlockingOverlay(overlayRect, comp, __state);
     }
 
+    public static void Finalizer(Vector2 __state)
+    {
+        if (Event.current != null)
+        {
+            Event.current.mousePosition = __state;
+        }
+        WorkTabHoverState.IsInWorkTab = false;
+    }
+
     internal static void DrawBlockingOverlay(Rect overlayRect, GameComponent_AdvancedPriorities comp, Vector2 originalMousePos)
     {
         if (overlayRect.height <= 20f) return;
@@ -108,18 +126,18 @@ internal static class Patch_MainTabWindow_Work_DoWindowContents
         GUI.color = TitleColor;
         Widgets.Label(
             new Rect(cardRect.x + 16f, cardRect.y + 18f, cardRect.width - 32f, 32f),
-            "Приоритеты настраиваются в продвинутом режиме");
+            "CBP_Overlay_Title".Translate());
 
         Text.Font = GameFont.Small;
         GUI.color = SubColor;
         Widgets.Label(
             new Rect(cardRect.x + 16f, cardRect.y + 52f, cardRect.width - 32f, 24f),
-            "Для возврата к стандартной таблице переключите «Ванила» сверху");
+            "CBP_Overlay_Subtitle".Translate());
 
         GUI.color = Color.white;
         var btnW = Mathf.Min(270f, cardRect.width - 40f);
         var btnRect = new Rect(cardRect.center.x - btnW * 0.5f, cardRect.y + 92f, btnW, 34f);
-        if (PriorityUiSkin.PrimaryButton(btnRect, "Открыть продвинутый режим"))
+        if (PriorityUiSkin.PrimaryButton(btnRect, "CBP_Overlay_OpenButton".Translate()))
         {
             Patch_MainTabWindow_Work_Checkbox.OpenAdvancedWindow();
         }
@@ -165,7 +183,7 @@ internal static class Patch_MainTabWindow_Work_Checkbox
         Text.Font = GameFont.Small;
 
         var curX = startX;
-        const string modeLabel = "Режим:";
+        var modeLabel = "CBP_Mode_Label".Translate().Resolve();
         var modeLabelW = Text.CalcSize(modeLabel).x + 6f;
         Text.Anchor = TextAnchor.MiddleLeft;
         GUI.color = LabelColor;
@@ -178,11 +196,11 @@ internal static class Patch_MainTabWindow_Work_Checkbox
         var toggleRect = new Rect(curX, 7f, 136f, 26f);
         var toggled = PriorityUiSkin.SegmentedToggle(
             toggleRect,
-            "Ванила",
-            "CBP",
+            "CBP_Mode_Vanilla".Translate().Resolve(),
+            "CBP_Mode_CBP".Translate().Resolve(),
             rightSelected: isAdvanced,
-            leftTip: "Обычные ванильные приоритеты 1–4. Настройки CBP сохраняются.",
-            rightTip: "Продвинутая система Choose Best Priority (шкала 1–9, объединённые группы и области).");
+            leftTip: "CBP_Mode_VanillaTip".Translate().Resolve(),
+            rightTip: "CBP_Mode_CBPTip".Translate().Resolve());
         if (toggled == 0 && isAdvanced)
         {
             comp.SetAdvancedModeEnabled(false);
@@ -248,6 +266,14 @@ internal static class Patch_WorkTab_MainTabWindow_WorkTab_DoWindowContents
         Patch_MainTabWindow_Work_DoWindowContents.DrawBlockingOverlay(overlayRect, comp, __state);
     }
 
+    public static void Finalizer(Vector2 __state)
+    {
+        if (Event.current != null)
+        {
+            Event.current.mousePosition = __state;
+        }
+    }
+
     private static Rect GetOverlayRect(Rect rect)
     {
         var top = rect.y + 40f;
@@ -281,19 +307,27 @@ internal static class Patch_PawnColumnWorker_CrossHighlight
 
             foreach (var type in types)
             {
-                if (type == null || type == baseType || !baseType.IsAssignableFrom(type))
+                if (type == null || type == baseType || type.IsAbstract || type.ContainsGenericParameters || !baseType.IsAssignableFrom(type))
                 {
                     continue;
                 }
 
-                var method = type.GetMethod(
-                    nameof(PawnColumnWorker.DoCell),
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
-                    null,
-                    new[] { typeof(Rect), typeof(Pawn), typeof(PawnTable) },
-                    null);
+                MethodInfo? method = null;
+                try
+                {
+                    method = type.GetMethod(
+                        nameof(PawnColumnWorker.DoCell),
+                        BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly,
+                        null,
+                        new[] { typeof(Rect), typeof(Pawn), typeof(PawnTable) },
+                        null);
+                }
+                catch
+                {
+                    continue;
+                }
 
-                if (method != null && !method.IsAbstract && method.GetMethodBody() != null && seen.Add(method))
+                if (method != null && !method.IsAbstract && !method.ContainsGenericParameters && method.GetMethodBody() != null && seen.Add(method))
                 {
                     yield return method;
                 }

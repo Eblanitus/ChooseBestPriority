@@ -4,10 +4,20 @@
   <author>Krote</author>
   <packageId>krote.choosebestpriority</packageId>
   <modVersion>1.0.0</modVersion>
+  <url>https://github.com/Eblanitus/ChooseBestPriority</url>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Продвинутая система приоритетов работ для RimWorld 1.7: шкала 1–9, 13 объединённых групп задач, индивидуальный порядок групп и подзадач перетаскиванием, привязка областей к отдельным задачам, пресеты ролей, профили колонии, индикатор слепых зон и живые мини-анимации подсказок. Переключатель «Ванила | CBP» позволяет в любой момент вернуться к стандартной таблице.</description>
+  <description>Advanced work priority system for RimWorld 1.7:
+- 1–9 priority scale (0 = off) with color-coded cells
+- 13 unified work groups + automatic support for modded work types and subtasks
+- Source mod labels on modded subtasks — instantly see which mod added each job (great for large modpacks)
+- Drag-and-drop custom order for both groups and individual subtasks per pawn
+- Per-subtask and per-group Area bindings (filters only task targets without restricting pawn movement)
+- Role presets and Copy/Paste between colonists
+- Live mini-animation tooltips built from in-game sprites
+- Instant "Vanilla | CBP" mode toggle in the Work tab — switch back to the vanilla 1–4 table anytime without losing settings
+- Full English and Russian localization</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

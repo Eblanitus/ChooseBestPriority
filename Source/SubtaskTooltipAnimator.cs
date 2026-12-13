@@ -51,6 +51,15 @@ internal static class SubtaskTooltipAnimator
     private static float _roleCacheTime = -999f;
     private static Pawn? _roleCachePawn;
 
+    public static void Reset()
+    {
+        _pawn = null;
+        _roleCachePawn = null;
+        _roleCacheTime = -999f;
+        RoleCache.Clear();
+        SpecCache.Clear();
+    }
+
     // =====================================================================
     // Tooltip layout
     // =====================================================================
@@ -59,6 +68,7 @@ internal static class SubtaskTooltipAnimator
     {
         var title = GetSubtaskTitle(wg);
         var desc = GetSubtaskDescription(wg);
+        var modSource = GetModSourceLabel(wg);
         var spec = GetSpec(wg);
 
         var prevFont = Text.Font;
@@ -70,10 +80,13 @@ internal static class SubtaskTooltipAnimator
             Text.Font = GameFont.Tiny;
             Text.WordWrap = true;
             var descHeight = Mathf.Max(28f, Text.CalcHeight(desc, TooltipWidth - Pad * 2f));
+            var modSourceHeight = !string.IsNullOrEmpty(modSource)
+                ? Text.CalcHeight(modSource, TooltipWidth - Pad * 2f) + 3f
+                : 0f;
             Text.Font = GameFont.Small;
             var titleHeight = Mathf.Max(20f, Text.CalcHeight(title, TooltipWidth - Pad * 2f));
 
-            var totalHeight = Pad + titleHeight + 4f + descHeight + 8f + AnimHeight + Pad;
+            var totalHeight = Pad + titleHeight + modSourceHeight + 4f + descHeight + 8f + AnimHeight + Pad;
 
             var mouse = Event.current.mousePosition;
             var x = mouse.x + 18f;
@@ -98,7 +111,16 @@ internal static class SubtaskTooltipAnimator
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = TitleColor;
             Widgets.Label(new Rect(tipRect.x + Pad, curY, TooltipWidth - Pad * 2f, titleHeight), title);
-            curY += titleHeight + 4f;
+            curY += titleHeight;
+
+            if (!string.IsNullOrEmpty(modSource))
+            {
+                Text.Font = GameFont.Tiny;
+                GUI.color = AccentBlue;
+                Widgets.Label(new Rect(tipRect.x + Pad, curY, TooltipWidth - Pad * 2f, modSourceHeight), modSource);
+                curY += modSourceHeight;
+            }
+            curY += 4f;
 
             Text.Font = GameFont.Tiny;
             GUI.color = DescColor;
@@ -107,7 +129,7 @@ internal static class SubtaskTooltipAnimator
 
             GUI.color = Color.white;
             var stageRect = new Rect(tipRect.x + (TooltipWidth - AnimWidth) * 0.5f, curY, AnimWidth, AnimHeight);
-            DrawScenarioAnimation(stageRect, spec, pawn);
+            DrawScenarioAnimation(stageRect, spec, GetBadgeLabel(wg, spec), pawn);
         }
         finally
         {
@@ -131,18 +153,48 @@ internal static class SubtaskTooltipAnimator
         return wg.defName;
     }
 
-    public static string? GetClarifyingHint(WorkGiverDef wg) => SubtaskAnimCatalog.GetClarifyingHint(wg.defName);
+    public static string? GetModSourceShortName(WorkGiverDef wg)
+    {
+        var pack = wg.modContentPack;
+        if (pack == null || pack.IsOfficialMod || string.IsNullOrEmpty(pack.Name))
+        {
+            return null;
+        }
+        return pack.Name;
+    }
+
+    public static string? GetModSourceLabel(WorkGiverDef wg)
+    {
+        var name = GetModSourceShortName(wg);
+        return name != null ? "CBP_ModSource".Translate(name).Resolve() : null;
+    }
+
+    public static string? GetClarifyingHint(WorkGiverDef wg)
+    {
+        var key = "CBP_Hint_" + wg.defName;
+        if (key.CanTranslate())
+        {
+            return key.Translate().Resolve();
+        }
+        return SubtaskAnimCatalog.GetClarifyingHint(wg.defName);
+    }
 
     public static string GetSubtaskDescription(WorkGiverDef wg)
     {
-        var hint = SubtaskAnimCatalog.GetClarifyingHint(wg.defName);
-        if (hint != null)
+        var hint = GetClarifyingHint(wg);
+        if (!string.IsNullOrEmpty(hint))
         {
             return char.ToUpper(hint[0]) + hint.Substring(1) + ".";
         }
 
+        var descKey = "CBP_Desc_" + wg.defName;
+        if (descKey.CanTranslate())
+        {
+            return descKey.Translate().Resolve();
+        }
+
         var known = SubtaskAnimCatalog.GetKnownDescription(wg.defName);
-        if (known != null)
+        if (!string.IsNullOrEmpty(known))
         {
             return known;
         }
@@ -152,13 +204,31 @@ internal static class SubtaskTooltipAnimator
             return wg.description;
         }
 
-        var wtLabel = wg.workType?.labelShort?.CapitalizeFirst() ?? "Работа";
+        var wtLabel = wg.workType?.labelShort?.CapitalizeFirst() ?? "CBP_Tooltip_FallbackWork".Translate().Resolve();
         var gerund = !string.IsNullOrEmpty(wg.gerund) ? wg.gerund : wg.verb;
         if (!string.IsNullOrEmpty(gerund))
         {
             return $"{wtLabel}: {gerund}.";
         }
-        return $"Выполнение задачи «{GetSubtaskTitle(wg)}» ({wtLabel}).";
+        return "CBP_Tooltip_FallbackDesc".Translate(GetSubtaskTitle(wg), wtLabel).Resolve();
+    }
+
+    private static string GetBadgeLabel(WorkGiverDef wg, SubtaskAnimSpec spec)
+    {
+        var explicitKey = "CBP_Badge_" + wg.defName;
+        if (explicitKey.CanTranslate())
+        {
+            return explicitKey.Translate().Resolve();
+        }
+        if (!string.IsNullOrEmpty(spec.Badge))
+        {
+            var fbKey = "CBP_BadgeFallback_" + spec.Badge.Replace(" ", "_").Replace("/", "_");
+            if (fbKey.CanTranslate())
+            {
+                return fbKey.Translate().Resolve();
+            }
+        }
+        return spec.Badge;
     }
 
     private static SubtaskAnimSpec GetSpec(WorkGiverDef wg)
@@ -182,7 +252,7 @@ internal static class SubtaskTooltipAnimator
     // Stage
     // =====================================================================
 
-    private static void DrawScenarioAnimation(Rect stage, SubtaskAnimSpec spec, Pawn? pawn)
+    private static void DrawScenarioAnimation(Rect stage, SubtaskAnimSpec spec, string badgeText, Pawn? pawn)
     {
         _s = spec;
         _pawn = pawn;
@@ -243,7 +313,7 @@ internal static class SubtaskTooltipAnimator
                     break;
             }
 
-            DrawTinyLabel(new Rect(6f, 2f, 130f, 12f), spec.Badge, _accent, TextAnchor.MiddleLeft);
+            DrawTinyLabel(new Rect(6f, 2f, 130f, 12f), badgeText, _accent, TextAnchor.MiddleLeft);
             DrawOutline(local, BorderColor);
         }
         finally

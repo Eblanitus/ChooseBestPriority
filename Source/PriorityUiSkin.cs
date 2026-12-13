@@ -495,8 +495,9 @@ internal static class PriorityUiSkin
         return enabled && Widgets.ButtonInvisible(rect, doMouseoverSound: true);
     }
 
-    public static bool CloseButton(Rect rect, string tooltip = "Закрыть")
+    public static bool CloseButton(Rect rect, string? tooltip = null)
     {
+        tooltip ??= "CBP_Window_Close".Translate().Resolve();
         var hover = Mouse.IsOver(rect);
         Widgets.DrawBoxSolid(rect, hover ? DestructiveHoverFill : BtnFill);
         DrawOnePixelBorder(rect, hover ? DestructiveBorder : BtnBorder);

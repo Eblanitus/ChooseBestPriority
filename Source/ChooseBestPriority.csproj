@@ -57,12 +57,14 @@
 
   <ItemGroup>
     <ModAboutFiles Include="..\About\**\*" />
+    <ModLanguageFiles Include="..\Languages\**\*" />
   </ItemGroup>
 
   <Target Name="DeployToRimWorldMods" AfterTargets="Build" Condition="'$(DeployToRimWorld)'!='false' And Exists('$(RimWorldDir)\Mods')">
-    <MakeDir Directories="$(RimWorldDir)\Mods\ChooseBestPriority\About;$(RimWorldDir)\Mods\ChooseBestPriority\Assemblies" />
+    <MakeDir Directories="$(RimWorldDir)\Mods\ChooseBestPriority\About;$(RimWorldDir)\Mods\ChooseBestPriority\Assemblies;$(RimWorldDir)\Mods\ChooseBestPriority\Languages" />
     <Copy SourceFiles="@(ModAboutFiles)" DestinationFiles="@(ModAboutFiles->'$(RimWorldDir)\Mods\ChooseBestPriority\About\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Retries="0" Condition="'@(ModAboutFiles)'!=''" />
+    <Copy SourceFiles="@(ModLanguageFiles)" DestinationFiles="@(ModLanguageFiles->'$(RimWorldDir)\Mods\ChooseBestPriority\Languages\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Retries="0" Condition="'@(ModLanguageFiles)'!=''" />
     <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(RimWorldDir)\Mods\ChooseBestPriority\Assemblies\" Retries="0" />
-    <Message Importance="High" Text="[ChooseBestPriority] Deployed DLL and About to $(RimWorldDir)\Mods\ChooseBestPriority\" />
+    <Message Importance="High" Text="[ChooseBestPriority] Deployed DLL, About, and Languages to $(RimWorldDir)\Mods\ChooseBestPriority\" />
   </Target>
 </Project>

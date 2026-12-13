@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Mod Settings -->
+  <CBP_Settings_DefaultAdvancedMode>Enable advanced mode by default for new colonies</CBP_Settings_DefaultAdvancedMode>
+  <CBP_Settings_DefaultAdvancedModeTip>When enabled, new games start directly in CBP mode instead of the vanilla 1–4 table.</CBP_Settings_DefaultAdvancedModeTip>
+  <CBP_Settings_SavedRolePresets>Saved role presets ({0}):</CBP_Settings_SavedRolePresets>
+  <CBP_Settings_NoSavedPresets>  No saved presets.</CBP_Settings_NoSavedPresets>
+  <CBP_Settings_AndMore>  … and {0} more</CBP_Settings_AndMore>
+  <CBP_Settings_RestoreDefaultPresets>Restore default presets (Medic, Cook)</CBP_Settings_RestoreDefaultPresets>
+
+  <!-- Built-in Presets & Profiles -->
+  <CBP_Preset_Medic>Medic</CBP_Preset_Medic>
+  <CBP_Preset_Cook>Cook</CBP_Preset_Cook>
+  <CBP_Preset_DefaultName>Preset ({0})</CBP_Preset_DefaultName>
+  <CBP_Profile_Normal>Normal</CBP_Profile_Normal>
+  <CBP_Profile_Emergency>Post-Raid / Emergency</CBP_Profile_Emergency>
+  <CBP_Profile_Custom>Custom Profile</CBP_Profile_Custom>
+  <CBP_Profile_NewDefault>New Profile</CBP_Profile_NewDefault>
+
+  <!-- 13 Unified Work Groups -->
+  <CBP_Group_Firefighter>Firefighter</CBP_Group_Firefighter>
+  <CBP_Group_Rest>Rest</CBP_Group_Rest>
+  <CBP_Group_Doctor>Doctor</CBP_Group_Doctor>
+  <CBP_Group_Warden>Warden</CBP_Group_Warden>
+  <CBP_Group_Animals>Animals</CBP_Group_Animals>
+  <CBP_Group_Cooking>Cooking</CBP_Group_Cooking>
+  <CBP_Group_Construction>Construction</CBP_Group_Construction>
+  <CBP_Group_Farming>Farming</CBP_Group_Farming>
+  <CBP_Group_Mining>Mining</CBP_Group_Mining>
+  <CBP_Group_Crafting>Crafting</CBP_Group_Crafting>
+  <CBP_Group_Hauling>Hauling</CBP_Group_Hauling>
+  <CBP_Group_Cleaning>Cleaning</CBP_Group_Cleaning>
+  <CBP_Group_Research>Research</CBP_Group_Research>
+
+  <!-- Blind Spots -->
+  <CBP_BlindSpot_Fire_Label>Fire</CBP_BlindSpot_Fire_Label>
+  <CBP_BlindSpot_Fire_Reason>Nobody is assigned to firefighting</CBP_BlindSpot_Fire_Reason>
+  <CBP_BlindSpot_Doctor_Label>Doctor</CBP_BlindSpot_Doctor_Label>
+  <CBP_BlindSpot_Doctor_Reason>Nobody is assigned to tend the wounded</CBP_BlindSpot_Doctor_Reason>
+  <CBP_BlindSpot_Cook_Label>Cook</CBP_BlindSpot_Cook_Label>
+  <CBP_BlindSpot_Cook_Reason>Nobody is assigned to cooking food</CBP_BlindSpot_Cook_Reason>
+
+  <!-- Vanilla Work Tab Overlay & Mode Switcher -->
+  <CBP_Overlay_Title>Priorities are managed in Advanced Mode</CBP_Overlay_Title>
+  <CBP_Overlay_Subtitle>Switch to "Vanilla" above to return to the standard work table</CBP_Overlay_Subtitle>
+  <CBP_Overlay_OpenButton>Open Advanced Priorities</CBP_Overlay_OpenButton>
+  <CBP_Mode_Label>Mode:</CBP_Mode_Label>
+  <CBP_Mode_Vanilla>Vanilla</CBP_Mode_Vanilla>
+  <CBP_Mode_CBP>CBP</CBP_Mode_CBP>
+  <CBP_Mode_VanillaTip>Standard vanilla 1–4 priorities. Your CBP settings are preserved.</CBP_Mode_VanillaTip>
+  <CBP_Mode_CBPTip>Choose Best Priority advanced system (1–9 scale, unified groups, and per-task areas).</CBP_Mode_CBPTip>
+
+  <!-- Main Window UI -->
+  <CBP_Window_Title>Advanced Priorities</CBP_Window_Title>
+  <CBP_Window_NoColonists>No colonists available to configure.</CBP_Window_NoColonists>
+  <CBP_Window_Close>Close</CBP_Window_Close>
+  <CBP_Window_BlindSpotsPrefix>⚠ Blind spots: {0}</CBP_Window_BlindSpotsPrefix>
+  <CBP_Window_CriticalCovered>✓ Critical jobs covered</CBP_Window_CriticalCovered>
+  <CBP_Window_CollapseAll>Collapse all</CBP_Window_CollapseAll>
+  <CBP_Window_ExpandAll>Expand all</CBP_Window_ExpandAll>
+  <CBP_Window_HideDisabled>Hide disabled</CBP_Window_HideDisabled>
+  <CBP_Window_HideDisabledTip>Hide or show work types this pawn is incapable of</CBP_Window_HideDisabledTip>
+  <CBP_Window_SearchPlaceholder>Search work…</CBP_Window_SearchPlaceholder>
+  <CBP_Window_ClearSearch>Clear search</CBP_Window_ClearSearch>
+  <CBP_Window_ColonistsCount>Colonists ({0})</CBP_Window_ColonistsCount>
+  <CBP_Window_RolePresets>Role presets</CBP_Window_RolePresets>
+  <CBP_Window_SavePreset>+ Save</CBP_Window_SavePreset>
+  <CBP_Window_SavePresetTitle>Save role preset</CBP_Window_SavePresetTitle>
+  <CBP_Window_NoPresets>No presets</CBP_Window_NoPresets>
+  <CBP_Window_ApplyPresetTip>Apply preset "{0}"</CBP_Window_ApplyPresetTip>
+  <CBP_Window_DeletePresetTip>Delete preset "{0}"</CBP_Window_DeletePresetTip>
+  <CBP_Window_Copy>Copy</CBP_Window_Copy>
+  <CBP_Window_Paste>Paste</CBP_Window_Paste>
+  <CBP_Window_Reset>Reset</CBP_Window_Reset>
+  <CBP_Window_ResetTip>Reset group and subtask order to defaults</CBP_Window_ResetTip>
+  <CBP_Window_ResetOrderFor>Reset order for {0}</CBP_Window_ResetOrderFor>
+  <CBP_Window_ResetAllFor>Reset everything for {0} (order &amp; priorities)</CBP_Window_ResetAllFor>
+  <CBP_Window_PrioritiesFor>Priorities: {0}</CBP_Window_PrioritiesFor>
+  <CBP_Window_ScaleHint>(1 max · 9 min · 0 off)</CBP_Window_ScaleHint>
+  <CBP_Window_ColArea>Area</CBP_Window_ColArea>
+  <CBP_Window_ColSkill>Skill</CBP_Window_ColSkill>
+  <CBP_Window_ColPrio>Prio</CBP_Window_ColPrio>
+  <CBP_Window_Disabled>Disabled</CBP_Window_Disabled>
+  <CBP_Window_Incapable>Incapable</CBP_Window_Incapable>
+  <CBP_Window_EmergencyTag>[EMERG]</CBP_Window_EmergencyTag>
+  <CBP_Window_GroupAreaTip>Apply area to all capable subtasks in this group</CBP_Window_GroupAreaTip>
+  <CBP_Window_GroupPrioTip>Group priority (sets all capable subtasks in this group)</CBP_Window_GroupPrioTip>
+  <CBP_Window_SubtaskAreaTip>Area for this subtask only (does not restrict pawn movement globally)</CBP_Window_SubtaskAreaTip>
+  <CBP_Window_MixedAreas>Mixed areas</CBP_Window_MixedAreas>
+  <CBP_Window_AllAreas>All areas</CBP_Window_AllAreas>
+  <CBP_Window_AllAreasUnrestricted>All areas (unrestricted)</CBP_Window_AllAreasUnrestricted>
+  <CBP_Window_LevelShort>lvl {0}</CBP_Window_LevelShort>
+  <CBP_Dialog_Cancel>Cancel</CBP_Dialog_Cancel>
+  <CBP_Dialog_OK>OK</CBP_Dialog_OK>
+
+  <!-- Tooltip Fallbacks & Mod Source -->
+  <CBP_ModSource>Mod: {0}</CBP_ModSource>
+  <CBP_Tooltip_FallbackWork>Work</CBP_Tooltip_FallbackWork>
+  <CBP_Tooltip_FallbackDesc>Perform task "{0}" ({1}).</CBP_Tooltip_FallbackDesc>
+
+  <!-- Subtask Clarifying Hints (1-line) -->
+  <CBP_Hint_PatientGoToBedEmergencyTreatment>go to bed immediately for life-threatening bleeding or illness</CBP_Hint_PatientGoToBedEmergencyTreatment>
+  <CBP_Hint_PatientGoToBedTreatment>go to bed for routine tending</CBP_Hint_PatientGoToBedTreatment>
+  <CBP_Hint_PatientGoToBedRecuperate>rest in bed to heal faster</CBP_Hint_PatientGoToBedRecuperate>
+  <CBP_Hint_DoctorTendEmergency>urgent tending for life-threatening injuries or illness</CBP_Hint_DoctorTendEmergency>
+  <CBP_Hint_DoctorTendToHumanlikes>routine tending of wounds and illnesses on humans</CBP_Hint_DoctorTendToHumanlikes>
+  <CBP_Hint_DoctorRescue>carry a downed ally from the ground to a bed</CBP_Hint_DoctorRescue>
+  <CBP_Hint_FeedPrisoner>hand-feed a bedridden prisoner</CBP_Hint_FeedPrisoner>
+  <CBP_Hint_DeliverFoodToPrisoner>bring meals to a mobile prisoner's cell</CBP_Hint_DeliverFoodToPrisoner>
+  <CBP_Hint_BottleFeedBaby>feed baby with a bottle or baby food</CBP_Hint_BottleFeedBaby>
+  <CBP_Hint_TakeRoamingAnimalsToPen>rope roaming animals back into a pen</CBP_Hint_TakeRoamingAnimalsToPen>
+  <CBP_Hint_TakeToPen>lead new or unpenned animals into a pen</CBP_Hint_TakeToPen>
+  <CBP_Hint_RebalanceAnimalsInPens>move animals between pens according to pen filters</CBP_Hint_RebalanceAnimalsInPens>
+  <CBP_Hint_FixBrokenDownBuilding>replace a broken component in a malfunctioning building</CBP_Hint_FixBrokenDownBuilding>
+  <CBP_Hint_Repair>restore hit points of a damaged structure</CBP_Hint_Repair>
+  <CBP_Hint_ConstructFinishFrames>build an active frame once materials are delivered</CBP_Hint_ConstructFinishFrames>
+  <CBP_Hint_ConstructDeliverResourcesToFrames>deliver remaining materials to a frame in progress</CBP_Hint_ConstructDeliverResourcesToFrames>
+  <CBP_Hint_ConstructDeliverResourcesToBlueprints>deliver materials to a blueprint to start construction</CBP_Hint_ConstructDeliverResourcesToBlueprints>
+  <CBP_Hint_DeconstructForBlueprint>deconstruct old structures blocking a new blueprint</CBP_Hint_DeconstructForBlueprint>
+  <CBP_Hint_GrowerHarvest>harvest ripe crops from growing zones</CBP_Hint_GrowerHarvest>
+  <CBP_Hint_GrowerSow>sow crops in growing zones</CBP_Hint_GrowerSow>
+  <CBP_Hint_PlantSeed>plant special seeds (such as Gauranlen or Polux trees)</CBP_Hint_PlantSeed>
+  <CBP_Hint_PlantsCut>chop designated trees and cut wild plants</CBP_Hint_PlantsCut>
+  <CBP_Hint_HaulGeneral>carry loose items to stockpiles</CBP_Hint_HaulGeneral>
+  <CBP_Hint_HaulMerge>merge partial item stacks in stockpiles</CBP_Hint_HaulMerge>
+  <CBP_Hint_DeliverResourcesToFrames>assist builders by hauling materials to frames</CBP_Hint_DeliverResourcesToFrames>
+  <CBP_Hint_DeliverResourcesToBlueprints>assist builders by hauling materials to blueprints</CBP_Hint_DeliverResourcesToBlueprints>
+  <CBP_Hint_Refuel>refuel generators, stoves, and torches</CBP_Hint_Refuel>
+  <CBP_Hint_UnloadCarriers>unload pack animals and carrier mechs</CBP_Hint_UnloadCarriers>
+
+  <!-- Subtask Descriptions -->
+  <CBP_Desc_FightFires>Extinguish open fires on the map and on burning pawns.</CBP_Desc_FightFires>
+  <CBP_Desc_PatientGoToBedEmergencyTreatment>Immediately go to bed for life-threatening bleeding or illness.</CBP_Desc_PatientGoToBedEmergencyTreatment>
+  <CBP_Desc_PatientGoToBedTreatment>Go to bed when routine tending is needed.</CBP_Desc_PatientGoToBedTreatment>
+  <CBP_Desc_PatientGoToBedRecuperate>Rest in bed to speed up healing.</CBP_Desc_PatientGoToBedRecuperate>
+  <CBP_Desc_DoctorTendEmergency>Urgently tend patients facing imminent death.</CBP_Desc_DoctorTendEmergency>
+  <CBP_Desc_DoctorTendToSelfEmergency>Emergency self-tending when life is at risk.</CBP_Desc_DoctorTendToSelfEmergency>
+  <CBP_Desc_DoctorTendToSelf>Routine self-tending of own wounds and illnesses.</CBP_Desc_DoctorTendToSelf>
+  <CBP_Desc_DoctorRescue>Carry a downed ally from the ground to a bed.</CBP_Desc_DoctorRescue>
+  <CBP_Desc_DoctorTendToHumanlikes>Routine tending of wounds and illnesses on colonists and guests.</CBP_Desc_DoctorTendToHumanlikes>
+  <CBP_Desc_DoctorFeedHumanlikes>Feed bedridden patients who cannot eat on their own.</CBP_Desc_DoctorFeedHumanlikes>
+  <CBP_Desc_FeedHemogen>Administer a hemogen pack to a patient.</CBP_Desc_FeedHemogen>
+  <CBP_Desc_DoctorTendToAnimals>Tend injured and sick colony animals.</CBP_Desc_DoctorTendToAnimals>
+  <CBP_Desc_DoctorFeedAnimals>Feed sick and injured animals.</CBP_Desc_DoctorFeedAnimals>
+  <CBP_Desc_DoBillsMedicalHumanOperation>Perform surgeries and implants on humans.</CBP_Desc_DoBillsMedicalHumanOperation>
+  <CBP_Desc_DoBillsMedicalAnimalOperation>Perform surgeries on animals.</CBP_Desc_DoBillsMedicalAnimalOperation>
+  <CBP_Desc_TakeToBedToOperate>Carry a patient to a bed scheduled for surgery.</CBP_Desc_TakeToBedToOperate>
+  <CBP_Desc_VisitSickPawn>Visit a sick pawn to cheer them up.</CBP_Desc_VisitSickPawn>
+  <CBP_Desc_DoctorTendToEntities>Tend contained anomalous entities.</CBP_Desc_DoctorTendToEntities>
+  <CBP_Desc_ExtractBioferrite>Extract bioferrite from contained entities.</CBP_Desc_ExtractBioferrite>
+  <CBP_Desc_BringBabyToSafety>Carry a baby to a location with a safe temperature.</CBP_Desc_BringBabyToSafety>
+  <CBP_Desc_BreastfeedBaby>Breastfeed a hungry baby.</CBP_Desc_BreastfeedBaby>
+  <CBP_Desc_BottleFeedBaby>Feed a baby with baby food or milk.</CBP_Desc_BottleFeedBaby>
+  <CBP_Desc_CarryToBreastfeed>Carry a hungry baby to its mother.</CBP_Desc_CarryToBreastfeed>
+  <CBP_Desc_PlayWithBaby>Play with a baby to boost mood and development.</CBP_Desc_PlayWithBaby>
+  <CBP_Desc_ChildcarerTeach>Teach a child at a school desk.</CBP_Desc_ChildcarerTeach>
+  <CBP_Desc_TakePrisonerToBed>Carry a downed prisoner to a bed.</CBP_Desc_TakePrisonerToBed>
+  <CBP_Desc_FeedPrisoner>Hand-feed a bedridden prisoner.</CBP_Desc_FeedPrisoner>
+  <CBP_Desc_DeliverFoodToPrisoner>Bring food to a mobile prisoner's cell.</CBP_Desc_DeliverFoodToPrisoner>
+  <CBP_Desc_DeliverHemogenToPrisoner>Deliver hemogen to a prisoner who needs it.</CBP_Desc_DeliverHemogenToPrisoner>
+  <CBP_Desc_ChatWithPrisoner>Talk to a prisoner to recruit or reduce resistance.</CBP_Desc_ChatWithPrisoner>
+  <CBP_Desc_ConvertPrisoner>Convert a prisoner to the colony's ideoligion.</CBP_Desc_ConvertPrisoner>
+  <CBP_Desc_InterrogatePrisoner>Interrogate a prisoner to uncover information.</CBP_Desc_InterrogatePrisoner>
+  <CBP_Desc_SuppressSlave>Suppress a slave's will to prevent rebellion.</CBP_Desc_SuppressSlave>
+  <CBP_Desc_EnslavePrisoner>Reduce a prisoner's will and enslave them.</CBP_Desc_EnslavePrisoner>
+  <CBP_Desc_ReleasePrisoner>Release a prisoner to freedom.</CBP_Desc_ReleasePrisoner>
+  <CBP_Desc_BasicReleasePrisoner>Release a prisoner to freedom.</CBP_Desc_BasicReleasePrisoner>
+  <CBP_Desc_EmancipateSlave>Emancipate a slave.</CBP_Desc_EmancipateSlave>
+  <CBP_Desc_ImprisonSlave>Escort a slave to a cell and imprison them.</CBP_Desc_ImprisonSlave>
+  <CBP_Desc_DoExecution>Execute a prisoner.</CBP_Desc_DoExecution>
+  <CBP_Desc_ExecuteGuiltyColonist>Execute a guilty colonist.</CBP_Desc_ExecuteGuiltyColonist>
+  <CBP_Desc_ExecuteSlave>Execute a slave.</CBP_Desc_ExecuteSlave>
+  <CBP_Desc_ActivitySuppression>Suppress the activity level of a contained entity.</CBP_Desc_ActivitySuppression>
+  <CBP_Desc_ExecuteEntity>Destroy a contained entity.</CBP_Desc_ExecuteEntity>
+  <CBP_Desc_ReleaseEntity>Release a contained entity from its platform.</CBP_Desc_ReleaseEntity>
+  <CBP_Desc_TakeRoamingAnimalsToPen>Catch roaming animals and return them to a pen.</CBP_Desc_TakeRoamingAnimalsToPen>
+  <CBP_Desc_TakeToPen>Lead animals into an assigned pen.</CBP_Desc_TakeToPen>
+  <CBP_Desc_RebalanceAnimalsInPens>Move animals between pens to match pen settings.</CBP_Desc_RebalanceAnimalsInPens>
+  <CBP_Desc_HandlingFeedPatientAnimals>Feed resting sick animals.</CBP_Desc_HandlingFeedPatientAnimals>
+  <CBP_Desc_Milk>Milk dairy animals.</CBP_Desc_Milk>
+  <CBP_Desc_Shear>Shear wool-bearing animals.</CBP_Desc_Shear>
+  <CBP_Desc_Slaughter>Slaughter animals marked for slaughter.</CBP_Desc_Slaughter>
+  <CBP_Desc_Tame>Tame wild animals.</CBP_Desc_Tame>
+  <CBP_Desc_Train>Train tamed animals.</CBP_Desc_Train>
+  <CBP_Desc_ReleaseToWild>Release a tamed animal back into the wild.</CBP_Desc_ReleaseToWild>
+  <CBP_Desc_HunterHunt>Hunt marked wild animals.</CBP_Desc_HunterHunt>
+  <CBP_Desc_Fish>Fish in bodies of water.</CBP_Desc_Fish>
+  <CBP_Desc_DoBillsCook>Cook meals at a stove according to bills.</CBP_Desc_DoBillsCook>
+  <CBP_Desc_DoBillsCookCampfire>Cook meals at a campfire according to bills.</CBP_Desc_DoBillsCookCampfire>
+  <CBP_Desc_DoBillsButcherFlesh>Butcher corpses for meat and leather.</CBP_Desc_DoBillsButcherFlesh>
+  <CBP_Desc_DoBillsBrew>Brew wort and beverages.</CBP_Desc_DoBillsBrew>
+  <CBP_Desc_FixBrokenDownBuilding>Replace a broken component in a malfunctioning building.</CBP_Desc_FixBrokenDownBuilding>
+  <CBP_Desc_Repair>Restore hit points of a damaged structure.</CBP_Desc_Repair>
+  <CBP_Desc_ConstructFinishFrames>Finish building a frame once its materials are delivered.</CBP_Desc_ConstructFinishFrames>
+  <CBP_Desc_ConstructDeliverResourcesToFrames>Deliver missing resources to a frame in progress.</CBP_Desc_ConstructDeliverResourcesToFrames>
+  <CBP_Desc_DeliverResourcesToFrames>Assist builders by delivering resources to frames.</CBP_Desc_DeliverResourcesToFrames>
+  <CBP_Desc_ConstructDeliverResourcesToBlueprints>Deliver resources to a blueprint to begin construction.</CBP_Desc_ConstructDeliverResourcesToBlueprints>
+  <CBP_Desc_DeliverResourcesToBlueprints>Assist builders by delivering resources to blueprints.</CBP_Desc_DeliverResourcesToBlueprints>
+  <CBP_Desc_BuildRoofs>Build roofs over designated areas.</CBP_Desc_BuildRoofs>
+  <CBP_Desc_RemoveRoofs>Remove roofs over designated areas.</CBP_Desc_RemoveRoofs>
+  <CBP_Desc_Deconstruct>Deconstruct buildings to recover part of their materials.</CBP_Desc_Deconstruct>
+  <CBP_Desc_DeconstructForBlueprint>Deconstruct old structures blocking a new blueprint.</CBP_Desc_DeconstructForBlueprint>
+  <CBP_Desc_Uninstall>Uninstall a building so it can be relocated.</CBP_Desc_Uninstall>
+  <CBP_Desc_ConstructRemoveFloors>Remove floor tiles.</CBP_Desc_ConstructRemoveFloors>
+  <CBP_Desc_ConstructRemoveFoundations>Remove bridges and foundations.</CBP_Desc_ConstructRemoveFoundations>
+  <CBP_Desc_ConstructSmoothFloors>Smooth rough stone floors.</CBP_Desc_ConstructSmoothFloors>
+  <CBP_Desc_ConstructSmoothWalls>Smooth rough stone walls.</CBP_Desc_ConstructSmoothWalls>
+  <CBP_Desc_FillIn>Fill pits and craters with soil.</CBP_Desc_FillIn>
+  <CBP_Desc_GrowerHarvest>Harvest mature crops from growing zones.</CBP_Desc_GrowerHarvest>
+  <CBP_Desc_GrowerSow>Sow crops in growing zones.</CBP_Desc_GrowerSow>
+  <CBP_Desc_PlantSeed>Plant special seeds such as Gauranlen trees.</CBP_Desc_PlantSeed>
+  <CBP_Desc_Replant>Replant an extracted tree.</CBP_Desc_Replant>
+  <CBP_Desc_ExtractTree>Extract trees with roots for relocation.</CBP_Desc_ExtractTree>
+  <CBP_Desc_PlantsCut>Chop trees and cut wild plants.</CBP_Desc_PlantsCut>
+  <CBP_Desc_PruneGauranlenTree>Prune a Gauranlen tree to strengthen dryad connection.</CBP_Desc_PruneGauranlenTree>
+  <CBP_Desc_Mine>Mine ore and dig tunnels through rock.</CBP_Desc_Mine>
+  <CBP_Desc_Drill>Operate a deep drill.</CBP_Desc_Drill>
+  <CBP_Desc_RepairMech>Repair damaged mechanoids.</CBP_Desc_RepairMech>
+  <CBP_Desc_DoBillsFabricationBench>Assemble advanced items at a fabrication bench.</CBP_Desc_DoBillsFabricationBench>
+  <CBP_Desc_DoBillsMachiningTable>Craft weapons and parts at a machining table.</CBP_Desc_DoBillsMachiningTable>
+  <CBP_Desc_DoBillsMakeWeapons>Forge weapons at a smithy.</CBP_Desc_DoBillsMakeWeapons>
+  <CBP_Desc_DoBillsMakeApparel>Tailor apparel at a tailoring bench.</CBP_Desc_DoBillsMakeApparel>
+  <CBP_Desc_DoBillsProduceDrugs>Synthesize drugs at a drug lab.</CBP_Desc_DoBillsProduceDrugs>
+  <CBP_Desc_DoBillsRefinery>Refine chemfuel at a biofuel refinery.</CBP_Desc_DoBillsRefinery>
+  <CBP_Desc_DoBillsMechGestator>Gestate mechanoids in a mech gestator.</CBP_Desc_DoBillsMechGestator>
+  <CBP_Desc_DoBillsSubcoreEncoder>Encode mechanoid subcores.</CBP_Desc_DoBillsSubcoreEncoder>
+  <CBP_Desc_DoBillsBioferriteShaper>Craft items from bioferrite.</CBP_Desc_DoBillsBioferriteShaper>
+  <CBP_Desc_DoBillsSerumCentrifuge>Synthesize serums in a lab.</CBP_Desc_DoBillsSerumCentrifuge>
+  <CBP_Desc_DoBillsSmelter>Smelt items in an electric smelter.</CBP_Desc_DoBillsSmelter>
+  <CBP_Desc_DoBillsStonecut>Cut stone chunks into blocks.</CBP_Desc_DoBillsStonecut>
+  <CBP_Desc_DoBillsUseCraftingSpot>Perform basic crafting at a crafting spot.</CBP_Desc_DoBillsUseCraftingSpot>
+  <CBP_Desc_DoBillsSculpt>Create sculptures at an art bench.</CBP_Desc_DoBillsSculpt>
+  <CBP_Desc_PaintBuilding>Paint buildings and walls.</CBP_Desc_PaintBuilding>
+  <CBP_Desc_PaintFloor>Paint floors.</CBP_Desc_PaintFloor>
+  <CBP_Desc_RemovePaintBuilding>Remove paint from buildings.</CBP_Desc_RemovePaintBuilding>
+  <CBP_Desc_RemovePaintFloor>Remove paint from floors.</CBP_Desc_RemovePaintFloor>
+  <CBP_Desc_Flick>Flip power switches and toggles.</CBP_Desc_Flick>
+  <CBP_Desc_ChangeTreeMode>Change the dryad caste of a Gauranlen tree.</CBP_Desc_ChangeTreeMode>
+  <CBP_Desc_RearmTurrets>Rearm turrets with ammunition.</CBP_Desc_RearmTurrets>
+  <CBP_Desc_Refuel>Refuel generators, stoves, and torches.</CBP_Desc_Refuel>
+  <CBP_Desc_TakeEntityToHoldingPlatform>Carry a captured entity to a holding platform.</CBP_Desc_TakeEntityToHoldingPlatform>
+  <CBP_Desc_TransferEntity>Transfer a contained entity to another holding platform.</CBP_Desc_TransferEntity>
+  <CBP_Desc_UnloadCarriers>Unload pack animals and carrier mechs.</CBP_Desc_UnloadCarriers>
+  <CBP_Desc_HelpGatheringItemsForCaravan>Load items onto caravan pack animals.</CBP_Desc_HelpGatheringItemsForCaravan>
+  <CBP_Desc_LoadTransporters>Load cargo into transport pods.</CBP_Desc_LoadTransporters>
+  <CBP_Desc_HaulToPortal>Haul items through a portal.</CBP_Desc_HaulToPortal>
+  <CBP_Desc_CookFillHopper>Fill nutrient paste hoppers with raw food.</CBP_Desc_CookFillHopper>
+  <CBP_Desc_HaulGeneral>Haul items from the ground to stockpiles.</CBP_Desc_HaulGeneral>
+  <CBP_Desc_HaulMerge>Merge incomplete item stacks in stockpiles.</CBP_Desc_HaulMerge>
+  <CBP_Desc_Open>Open containers and retrieve their contents.</CBP_Desc_Open>
+  <CBP_Desc_EjectFuel>Eject fuel from buildings.</CBP_Desc_EjectFuel>
+  <CBP_Desc_HaulToBiosculpterPod>Deliver nutrition to a biosculpter pod.</CBP_Desc_HaulToBiosculpterPod>
+  <CBP_Desc_HaulToGeneBank>Store genepacks in a gene bank.</CBP_Desc_HaulToGeneBank>
+  <CBP_Desc_HaulToGrowthVat>Deliver nutrition to a growth vat.</CBP_Desc_HaulToGrowthVat>
+  <CBP_Desc_CarryToGeneExtractor>Carry a pawn to a gene extractor.</CBP_Desc_CarryToGeneExtractor>
+  <CBP_Desc_CarryToGrowthVat>Carry a child to a growth vat.</CBP_Desc_CarryToGrowthVat>
+  <CBP_Desc_CarryToSubcoreScanner>Carry a pawn to a subcore scanner.</CBP_Desc_CarryToSubcoreScanner>
+  <CBP_Desc_HaulMechsToCharger>Carry discharged mechanoids to a recharger.</CBP_Desc_HaulMechsToCharger>
+  <CBP_Desc_EmptyWasteContainer>Empty wastepacks from containers.</CBP_Desc_EmptyWasteContainer>
+  <CBP_Desc_HaulToWastepackAtomizer>Haul wastepacks to an atomizer.</CBP_Desc_HaulToWastepackAtomizer>
+  <CBP_Desc_HaulToCarrier>Load resources onto a carrier mechanoid.</CBP_Desc_HaulToCarrier>
+  <CBP_Desc_HaulToSubcoreScanner>Deliver resources to a subcore scanner.</CBP_Desc_HaulToSubcoreScanner>
+  <CBP_Desc_TakeBioferriteOutOfHarvester>Collect bioferrite from a harvester.</CBP_Desc_TakeBioferriteOutOfHarvester>
+  <CBP_Desc_EmptyEggBox>Collect eggs from a full egg box.</CBP_Desc_EmptyEggBox>
+  <CBP_Desc_TakeBeerOutOfFermentingBarrel>Take finished beer from a fermenting barrel.</CBP_Desc_TakeBeerOutOfFermentingBarrel>
+  <CBP_Desc_FillFermentingBarrel>Fill a fermenting barrel with wort.</CBP_Desc_FillFermentingBarrel>
+  <CBP_Desc_Strip>Strip apparel and gear from prisoners, downed pawns, and corpses.</CBP_Desc_Strip>
+  <CBP_Desc_HaulCorpses>Haul corpses to graves, crematoriums, or stockpiles.</CBP_Desc_HaulCorpses>
+  <CBP_Desc_DoBillsCremate>Cremate corpses at a crematorium.</CBP_Desc_DoBillsCremate>
+  <CBP_Desc_DoBillsHaulCampfire>Burn designated items at a campfire.</CBP_Desc_DoBillsHaulCampfire>
+  <CBP_Desc_ExtractSkull>Extract a skull from a corpse.</CBP_Desc_ExtractSkull>
+  <CBP_Desc_EnterGeneExtractor>Enter a gene extractor.</CBP_Desc_EnterGeneExtractor>
+  <CBP_Desc_EnterGrowthVat>Enter a growth vat.</CBP_Desc_EnterGrowthVat>
+  <CBP_Desc_EnterSubcoreScanner>Enter a subcore scanner.</CBP_Desc_EnterSubcoreScanner>
+  <CBP_Desc_CleanFilth>Clean dirt, blood, and filth inside the home area.</CBP_Desc_CleanFilth>
+  <CBP_Desc_CleanClearSnow>Clear snow in designated snow-clearing areas.</CBP_Desc_CleanClearSnow>
+  <CBP_Desc_CleanClearPollution>Clear pollution and toxic wastepacks from the ground.</CBP_Desc_CleanClearPollution>
+  <CBP_Desc_Research>Conduct scientific research at a research bench.</CBP_Desc_Research>
+  <CBP_Desc_GroundPenetratingScan>Operate a ground-penetrating scanner to find deposits.</CBP_Desc_GroundPenetratingScan>
+  <CBP_Desc_LongRangeScan>Operate a long-range mineral scanner.</CBP_Desc_LongRangeScan>
+  <CBP_Desc_Hack>Hack ancient terminals and structures.</CBP_Desc_Hack>
+  <CBP_Desc_StudyInteract>Study anomalous entities and structures.</CBP_Desc_StudyInteract>
+  <CBP_Desc_StudyArchotechStructures>Study archotech structures.</CBP_Desc_StudyArchotechStructures>
+  <CBP_Desc_CreateXenogerm>Assemble a xenogerm from genepacks.</CBP_Desc_CreateXenogerm>
+
+  <!-- Animation Badges (Fallback & Explicit) -->
+  <CBP_Badge_FightFires>Extinguish</CBP_Badge_FightFires>
+  <CBP_Badge_PatientGoToBedEmergencyTreatment>Urgent bed</CBP_Badge_PatientGoToBedEmergencyTreatment>
+  <CBP_Badge_PatientGoToBedTreatment>To tending</CBP_Badge_PatientGoToBedTreatment>
+  <CBP_Badge_PatientGoToBedRecuperate>Recuperate</CBP_Badge_PatientGoToBedRecuperate>
+  <CBP_Badge_DoctorTendEmergency>Urgent tend</CBP_Badge_DoctorTendEmergency>
+  <CBP_Badge_DoctorTendToSelfEmergency>Self-aid!</CBP_Badge_DoctorTendToSelfEmergency>
+  <CBP_Badge_DoctorTendToSelf>Self-tend</CBP_Badge_DoctorTendToSelf>
+  <CBP_Badge_DoctorRescue>Rescue</CBP_Badge_DoctorRescue>
+  <CBP_Badge_DoctorTendToHumanlikes>Tending</CBP_Badge_DoctorTendToHumanlikes>
+  <CBP_Badge_DoctorFeedHumanlikes>Feeding</CBP_Badge_DoctorFeedHumanlikes>
+  <CBP_Badge_FeedHemogen>Hemogen</CBP_Badge_FeedHemogen>
+  <CBP_Badge_DoctorTendToAnimals>Tend animal</CBP_Badge_DoctorTendToAnimals>
+  <CBP_Badge_DoctorFeedAnimals>Feed animal</CBP_Badge_DoctorFeedAnimals>
+  <CBP_Badge_DoBillsMedicalHumanOperation>Surgery</CBP_Badge_DoBillsMedicalHumanOperation>
+  <CBP_Badge_DoBillsMedicalAnimalOperation>Animal surg.</CBP_Badge_DoBillsMedicalAnimalOperation>
+  <CBP_Badge_TakeToBedToOperate>To surgery</CBP_Badge_TakeToBedToOperate>
+  <CBP_Badge_VisitSickPawn>Visit</CBP_Badge_VisitSickPawn>
+  <CBP_Badge_DoctorTendToEntities>Tend entity</CBP_Badge_DoctorTendToEntities>
+  <CBP_Badge_ExtractBioferrite>Bioferrite</CBP_Badge_ExtractBioferrite>
+  <CBP_Badge_BringBabyToSafety>To safety</CBP_Badge_BringBabyToSafety>
+  <CBP_Badge_BreastfeedBaby>Breastfeed</CBP_Badge_BreastfeedBaby>
+  <CBP_Badge_BottleFeedBaby>Bottle feed</CBP_Badge_BottleFeedBaby>
+  <CBP_Badge_CarryToBreastfeed>To mother</CBP_Badge_CarryToBreastfeed>
+  <CBP_Badge_PlayWithBaby>Play</CBP_Badge_PlayWithBaby>
+  <CBP_Badge_ChildcarerTeach>Teaching</CBP_Badge_ChildcarerTeach>
+  <CBP_Badge_TakePrisonerToBed>To cell</CBP_Badge_TakePrisonerToBed>
+  <CBP_Badge_FeedPrisoner>Hand-feed</CBP_Badge_FeedPrisoner>
+  <CBP_Badge_DeliverFoodToPrisoner>Food to cell</CBP_Badge_DeliverFoodToPrisoner>
+  <CBP_Badge_DeliverHemogenToPrisoner>Hemogen</CBP_Badge_DeliverHemogenToPrisoner>
+  <CBP_Badge_ChatWithPrisoner>Recruit</CBP_Badge_ChatWithPrisoner>
+  <CBP_Badge_ConvertPrisoner>Convert</CBP_Badge_ConvertPrisoner>
+  <CBP_Badge_InterrogatePrisoner>Interrogate</CBP_Badge_InterrogatePrisoner>
+  <CBP_Badge_SuppressSlave>Suppress</CBP_Badge_SuppressSlave>
+  <CBP_Badge_EnslavePrisoner>Enslave</CBP_Badge_EnslavePrisoner>
+  <CBP_Badge_ReleasePrisoner>Release</CBP_Badge_ReleasePrisoner>
+  <CBP_Badge_BasicReleasePrisoner>Release</CBP_Badge_BasicReleasePrisoner>
+  <CBP_Badge_EmancipateSlave>Emancipate</CBP_Badge_EmancipateSlave>
+  <CBP_Badge_ImprisonSlave>Imprison</CBP_Badge_ImprisonSlave>
+  <CBP_Badge_DoExecution>Execute</CBP_Badge_DoExecution>
+  <CBP_Badge_ExecuteGuiltyColonist>Execute</CBP_Badge_ExecuteGuiltyColonist>
+  <CBP_Badge_ExecuteSlave>Execute</CBP_Badge_ExecuteSlave>
+  <CBP_Badge_ActivitySuppression>Suppress</CBP_Badge_ActivitySuppression>
+  <CBP_Badge_ExecuteEntity>Exec. entity</CBP_Badge_ExecuteEntity>
+  <CBP_Badge_ReleaseEntity>Release</CBP_Badge_ReleaseEntity>
+  <CBP_Badge_TakeRoamingAnimalsToPen>Return to pen</CBP_Badge_TakeRoamingAnimalsToPen>
+  <CBP_Badge_TakeToPen>Lead to pen</CBP_Badge_TakeToPen>
+  <CBP_Badge_RebalanceAnimalsInPens>Rebalance</CBP_Badge_RebalanceAnimalsInPens>
+  <CBP_Badge_HandlingFeedPatientAnimals>Feed sick</CBP_Badge_HandlingFeedPatientAnimals>
+  <CBP_Badge_Milk>Milking</CBP_Badge_Milk>
+  <CBP_Badge_Shear>Shearing</CBP_Badge_Shear>
+  <CBP_Badge_Slaughter>Slaughter</CBP_Badge_Slaughter>
+  <CBP_Badge_Tame>Taming</CBP_Badge_Tame>
+  <CBP_Badge_Train>Training</CBP_Badge_Train>
+  <CBP_Badge_ReleaseToWild>Release</CBP_Badge_ReleaseToWild>
+  <CBP_Badge_HunterHunt>Hunting</CBP_Badge_HunterHunt>
+  <CBP_Badge_Fish>Fishing</CBP_Badge_Fish>
+  <CBP_Badge_DoBillsCook>Cooking</CBP_Badge_DoBillsCook>
+  <CBP_Badge_DoBillsCookCampfire>Campfire</CBP_Badge_DoBillsCookCampfire>
+  <CBP_Badge_DoBillsButcherFlesh>Butchering</CBP_Badge_DoBillsButcherFlesh>
+  <CBP_Badge_DoBillsBrew>Brewing</CBP_Badge_DoBillsBrew>
+  <CBP_Badge_FixBrokenDownBuilding>Fix broken</CBP_Badge_FixBrokenDownBuilding>
+  <CBP_Badge_Repair>Repair</CBP_Badge_Repair>
+  <CBP_Badge_ConstructFinishFrames>Construct</CBP_Badge_ConstructFinishFrames>
+  <CBP_Badge_ConstructDeliverResourcesToFrames>To frame</CBP_Badge_ConstructDeliverResourcesToFrames>
+  <CBP_Badge_DeliverResourcesToFrames>To frame</CBP_Badge_DeliverResourcesToFrames>
+  <CBP_Badge_ConstructDeliverResourcesToBlueprints>To blueprint</CBP_Badge_ConstructDeliverResourcesToBlueprints>
+  <CBP_Badge_DeliverResourcesToBlueprints>To blueprint</CBP_Badge_DeliverResourcesToBlueprints>
+  <CBP_Badge_BuildRoofs>Build roof</CBP_Badge_BuildRoofs>
+  <CBP_Badge_RemoveRoofs>Remove roof</CBP_Badge_RemoveRoofs>
+  <CBP_Badge_Deconstruct>Deconstruct</CBP_Badge_Deconstruct>
+  <CBP_Badge_DeconstructForBlueprint>Clear site</CBP_Badge_DeconstructForBlueprint>
+  <CBP_Badge_Uninstall>Uninstall</CBP_Badge_Uninstall>
+  <CBP_Badge_ConstructRemoveFloors>Remove floor</CBP_Badge_ConstructRemoveFloors>
+  <CBP_Badge_ConstructRemoveFoundations>Remove bridge</CBP_Badge_ConstructRemoveFoundations>
+  <CBP_Badge_ConstructSmoothFloors>Smooth floor</CBP_Badge_ConstructSmoothFloors>
+  <CBP_Badge_ConstructSmoothWalls>Smooth wall</CBP_Badge_ConstructSmoothWalls>
+  <CBP_Badge_FillIn>Fill in</CBP_Badge_FillIn>
+  <CBP_Badge_GrowerHarvest>Harvest</CBP_Badge_GrowerHarvest>
+  <CBP_Badge_GrowerSow>Sowing</CBP_Badge_GrowerSow>
+  <CBP_Badge_PlantSeed>Plant seed</CBP_Badge_PlantSeed>
+  <CBP_Badge_Replant>Replant</CBP_Badge_Replant>
+  <CBP_Badge_ExtractTree>Extract tree</CBP_Badge_ExtractTree>
+  <CBP_Badge_PlantsCut>Plant cut</CBP_Badge_PlantsCut>
+  <CBP_Badge_PruneGauranlenTree>Prune tree</CBP_Badge_PruneGauranlenTree>
+  <CBP_Badge_Mine>Mining</CBP_Badge_Mine>
+  <CBP_Badge_Drill>Deep drill</CBP_Badge_Drill>
+  <CBP_Badge_RepairMech>Repair mech</CBP_Badge_RepairMech>
+  <CBP_Badge_DoBillsFabricationBench>Fabricate</CBP_Badge_DoBillsFabricationBench>
+  <CBP_Badge_DoBillsMachiningTable>Machining</CBP_Badge_DoBillsMachiningTable>
+  <CBP_Badge_DoBillsMakeWeapons>Smithing</CBP_Badge_DoBillsMakeWeapons>
+  <CBP_Badge_DoBillsMakeApparel>Tailoring</CBP_Badge_DoBillsMakeApparel>
+  <CBP_Badge_DoBillsProduceDrugs>Synthesize</CBP_Badge_DoBillsProduceDrugs>
+  <CBP_Badge_DoBillsRefinery>Refining</CBP_Badge_DoBillsRefinery>
+  <CBP_Badge_DoBillsMechGestator>Gestator</CBP_Badge_DoBillsMechGestator>
+  <CBP_Badge_DoBillsSubcoreEncoder>Subcore</CBP_Badge_DoBillsSubcoreEncoder>
+  <CBP_Badge_DoBillsBioferriteShaper>Bioferrite</CBP_Badge_DoBillsBioferriteShaper>
+  <CBP_Badge_DoBillsSerumCentrifuge>Serum</CBP_Badge_DoBillsSerumCentrifuge>
+  <CBP_Badge_DoBillsSmelter>Smelting</CBP_Badge_DoBillsSmelter>
+  <CBP_Badge_DoBillsStonecut>Stonecut</CBP_Badge_DoBillsStonecut>
+  <CBP_Badge_DoBillsUseCraftingSpot>Crafting</CBP_Badge_DoBillsUseCraftingSpot>
+  <CBP_Badge_DoBillsSculpt>Sculpting</CBP_Badge_DoBillsSculpt>
+  <CBP_Badge_PaintBuilding>Paint wall</CBP_Badge_PaintBuilding>
+  <CBP_Badge_PaintFloor>Paint floor</CBP_Badge_PaintFloor>
+  <CBP_Badge_RemovePaintBuilding>Strip paint</CBP_Badge_RemovePaintBuilding>
+  <CBP_Badge_RemovePaintFloor>Strip floor</CBP_Badge_RemovePaintFloor>
+  <CBP_Badge_Flick>Flick switch</CBP_Badge_Flick>
+  <CBP_Badge_ChangeTreeMode>Dryad mode</CBP_Badge_ChangeTreeMode>
+  <CBP_Badge_RearmTurrets>Rearm</CBP_Badge_RearmTurrets>
+  <CBP_Badge_Refuel>Refuel</CBP_Badge_Refuel>
+  <CBP_Badge_TakeEntityToHoldingPlatform>To platform</CBP_Badge_TakeEntityToHoldingPlatform>
+  <CBP_Badge_TransferEntity>Transfer</CBP_Badge_TransferEntity>
+  <CBP_Badge_UnloadCarriers>Unload</CBP_Badge_UnloadCarriers>
+  <CBP_Badge_HelpGatheringItemsForCaravan>Load caravan</CBP_Badge_HelpGatheringItemsForCaravan>
+  <CBP_Badge_LoadTransporters>Load pod</CBP_Badge_LoadTransporters>
+  <CBP_Badge_HaulToPortal>To portal</CBP_Badge_HaulToPortal>
+  <CBP_Badge_CookFillHopper>Fill hopper</CBP_Badge_CookFillHopper>
+  <CBP_Badge_HaulGeneral>Haul</CBP_Badge_HaulGeneral>
+  <CBP_Badge_HaulMerge>Merge stack</CBP_Badge_HaulMerge>
+  <CBP_Badge_Open>Open</CBP_Badge_Open>
+  <CBP_Badge_EjectFuel>Eject fuel</CBP_Badge_EjectFuel>
+  <CBP_Badge_HaulToBiosculpterPod>Biosculpter</CBP_Badge_HaulToBiosculpterPod>
+  <CBP_Badge_HaulToGeneBank>Gene bank</CBP_Badge_HaulToGeneBank>
+  <CBP_Badge_HaulToGrowthVat>Growth vat</CBP_Badge_HaulToGrowthVat>
+  <CBP_Badge_CarryToGeneExtractor>Extractor</CBP_Badge_CarryToGeneExtractor>
+  <CBP_Badge_CarryToGrowthVat>Growth vat</CBP_Badge_CarryToGrowthVat>
+  <CBP_Badge_CarryToSubcoreScanner>Subcore scan</CBP_Badge_CarryToSubcoreScanner>
+  <CBP_Badge_HaulMechsToCharger>To charger</CBP_Badge_HaulMechsToCharger>
+  <CBP_Badge_EmptyWasteContainer>Empty waste</CBP_Badge_EmptyWasteContainer>
+  <CBP_Badge_HaulToWastepackAtomizer>Atomizer</CBP_Badge_HaulToWastepackAtomizer>
+  <CBP_Badge_HaulToCarrier>Load mech</CBP_Badge_HaulToCarrier>
+  <CBP_Badge_HaulToSubcoreScanner>Subcore scan</CBP_Badge_HaulToSubcoreScanner>
+  <CBP_Badge_TakeBioferriteOutOfHarvester>Bioferrite</CBP_Badge_TakeBioferriteOutOfHarvester>
+  <CBP_Badge_EmptyEggBox>Collect eggs</CBP_Badge_EmptyEggBox>
+  <CBP_Badge_TakeBeerOutOfFermentingBarrel>Take beer</CBP_Badge_TakeBeerOutOfFermentingBarrel>
+  <CBP_Badge_FillFermentingBarrel>Fill wort</CBP_Badge_FillFermentingBarrel>
+  <CBP_Badge_Strip>Strip</CBP_Badge_Strip>
+  <CBP_Badge_HaulCorpses>Haul corpse</CBP_Badge_HaulCorpses>
+  <CBP_Badge_DoBillsCremate>Cremate</CBP_Badge_DoBillsCremate>
+  <CBP_Badge_DoBillsHaulCampfire>Burn item</CBP_Badge_DoBillsHaulCampfire>
+  <CBP_Badge_ExtractSkull>Extract skull</CBP_Badge_ExtractSkull>
+  <CBP_Badge_EnterGeneExtractor>Enter extr.</CBP_Badge_EnterGeneExtractor>
+  <CBP_Badge_EnterGrowthVat>Enter vat</CBP_Badge_EnterGrowthVat>
+  <CBP_Badge_EnterSubcoreScanner>Enter scan</CBP_Badge_EnterSubcoreScanner>
+  <CBP_Badge_CleanFilth>Clean filth</CBP_Badge_CleanFilth>
+  <CBP_Badge_CleanClearSnow>Clear snow</CBP_Badge_CleanClearSnow>
+  <CBP_Badge_CleanClearPollution>Clear toxic</CBP_Badge_CleanClearPollution>
+  <CBP_Badge_Research>Research</CBP_Badge_Research>
+  <CBP_Badge_GroundPenetratingScan>Geo-scanner</CBP_Badge_GroundPenetratingScan>
+  <CBP_Badge_LongRangeScan>Long scan</CBP_Badge_LongRangeScan>
+  <CBP_Badge_Hack>Hack</CBP_Badge_Hack>
+  <CBP_Badge_StudyInteract>Study</CBP_Badge_StudyInteract>
+  <CBP_Badge_StudyArchotechStructures>Archotech</CBP_Badge_StudyArchotechStructures>
+  <CBP_Badge_CreateXenogerm>Xenogerm</CBP_Badge_CreateXenogerm>
+
+  <!-- Fallback Animation Badges for Modded WorkGivers -->
+  <CBP_BadgeFallback_Work>Work</CBP_BadgeFallback_Work>
+  <CBP_BadgeFallback_Extinguish>Extinguish</CBP_BadgeFallback_Extinguish>
+  <CBP_BadgeFallback_Carry>Carry</CBP_BadgeFallback_Carry>
+  <CBP_BadgeFallback_To_bed>To bed</CBP_BadgeFallback_To_bed>
+  <CBP_BadgeFallback_Tending>Tending</CBP_BadgeFallback_Tending>
+  <CBP_BadgeFallback_Warden>Warden</CBP_BadgeFallback_Warden>
+  <CBP_BadgeFallback_Childcare>Childcare</CBP_BadgeFallback_Childcare>
+  <CBP_BadgeFallback_Hunting>Hunting</CBP_BadgeFallback_Hunting>
+  <CBP_BadgeFallback_Fishing>Fishing</CBP_BadgeFallback_Fishing>
+  <CBP_BadgeFallback_Animals>Animals</CBP_BadgeFallback_Animals>
+  <CBP_BadgeFallback_Sow_Harvest>Sow/Harvest</CBP_BadgeFallback_Sow_Harvest>
+  <CBP_BadgeFallback_Plant_work>Plant work</CBP_BadgeFallback_Plant_work>
+  <CBP_BadgeFallback_Mining>Mining</CBP_BadgeFallback_Mining>
+  <CBP_BadgeFallback_Cleaning>Cleaning</CBP_BadgeFallback_Cleaning>
+  <CBP_BadgeFallback_Strip>Strip</CBP_BadgeFallback_Strip>
+  <CBP_BadgeFallback_Haul_corpse>Haul corpse</CBP_BadgeFallback_Haul_corpse>
+  <CBP_BadgeFallback_Flick_switch>Flick switch</CBP_BadgeFallback_Flick_switch>
+  <CBP_BadgeFallback_Research>Research</CBP_BadgeFallback_Research>
+  <CBP_BadgeFallback_Cooking>Cooking</CBP_BadgeFallback_Cooking>
+  <CBP_BadgeFallback_Crafting>Crafting</CBP_BadgeFallback_Crafting>
+  <CBP_BadgeFallback_Painting>Painting</CBP_BadgeFallback_Painting>
+  <CBP_BadgeFallback_Construction>Construction</CBP_BadgeFallback_Construction>
+  <CBP_BadgeFallback_Take>Take</CBP_BadgeFallback_Take>
+  <CBP_BadgeFallback_Refuel>Refuel</CBP_BadgeFallback_Refuel>
+  <CBP_BadgeFallback_Task>Task</CBP_BadgeFallback_Task>
+</LanguageData>
